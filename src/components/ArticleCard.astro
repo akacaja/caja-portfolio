@@ -9,7 +9,7 @@ const { article, href = '#' } = Astro.props;
 ---
 
 <a class="article-card" href={href}>
-  <img class="thumb" src="/assets/thumb-article.png" alt="" aria-hidden="true" loading="lazy" />
+  <img class="thumb" src={article.thumb ?? '/assets/thumb-article.png'} alt="" aria-hidden="true" loading="lazy" />
   <div class="info">
     <div class="labels">
       <span>{article.readTime}</span>

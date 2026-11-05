@@ -18,6 +18,7 @@ export interface ArticleCopy {
   tags: string;
   title: string;
   excerpt: string;
+  thumb?: string;
 }
 
 export interface HomeCopy {
@@ -93,6 +94,7 @@ export const home: Record<Lang, HomeCopy> = {
         tags: 'ai, claude code, agents',
         title: 'Bringing order and clarity to vibe coding with the agent-crew plugin',
         excerpt: 'How I designed an agent pipeline that shows the plan, explains every step and the why behind every code change',
+        thumb: '/assets/articles/agent-crew-pipeline-en.webp',
       },
       {
         slug: 'design-systems-claude',
@@ -158,6 +160,7 @@ export const home: Record<Lang, HomeCopy> = {
         tags: 'ai, claude code, agents',
         title: 'Trazendo organização e clareza para o vibe coding com o plugin agent-crew',
         excerpt: 'Como desenhei uma pipeline de agentes que mostra o plano, explica as etapas e o porquê de cada mudança no código',
+        thumb: '/assets/articles/agent-crew-pipeline-pt.webp',
       },
       {
         slug: 'design-systems-claude',
