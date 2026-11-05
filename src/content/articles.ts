@@ -4,7 +4,9 @@ export type ArticleBlock =
   | { type: 'paragraph'; text: string }
   | { type: 'heading'; text: string }
   | { type: 'list'; items: string[] }
-  | { type: 'image'; src: string; alt: string; caption?: string; aspectRatio: string };
+  | { type: 'image'; src: string; alt: string; caption?: string; aspectRatio: string }
+  | { type: 'steps'; items: { label: string; text: string; code?: string; afterCode?: string }[] }
+  | { type: 'table'; headers: string[]; rows: string[][] };
 
 export interface ArticleCopy {
   lang: Lang;
@@ -15,8 +17,8 @@ export interface ArticleCopy {
   readTime: string;
   date: string;
   tags: string;
-  sourceLabel: string;
-  sourceHref: string;
+  sourceLabel?: string;
+  sourceHref?: string;
   body: ArticleBlock[];
   contactTitle: string;
   contact: { label: string; href: string; icon: 'mail' | 'linkedin' | 'medium' | 'github' }[];
@@ -298,6 +300,335 @@ export const designSystemsClaude: Record<Lang, ArticleCopy> = {
       {
         type: 'paragraph',
         text: 'Toda a orquestração foi construída com Claude. O que eu aprendi que é chave para viabilizar tudo é pensar bem no problema antes de escolher a ferramenta. Primeiro, definir as regras de comparação, a estrutura do output esperado, os casos de exceção. A IA fez o trabalho pesado, mas o design do processo foi 100% humano.',
+      },
+    ],
+    contactTitle: home.pt.contactTitle,
+    contact: home.pt.contact,
+    footerRole: home.pt.footerRole,
+    footerClockSuffix: home.pt.footerClockSuffix,
+  },
+};
+
+export const agentCrew: Record<Lang, ArticleCopy> = {
+  en: {
+    lang: 'en',
+    slug: 'agent-crew',
+    backLabel: 'Back to Index',
+    title: 'Bringing order and clarity to vibe coding with the agent-crew plugin',
+    subtitle: 'How I designed an agent pipeline that shows the plan, explains every step and the why behind every code change',
+    readTime: '7 min read',
+    date: 'November 5, 2026',
+    tags: 'ai, claude code, agents',
+    body: [
+      {
+        type: 'image',
+        src: '/assets/articles/agent-crew-pipeline-en.webp',
+        alt: 'The agent-crew pipeline panel inside Claude Code, open on step 4 of 8, Implement.',
+        caption: 'The pipeline panel, open at step 4 of 8',
+        aspectRatio: '1600 / 940',
+      },
+      {
+        type: 'paragraph',
+        text: "With AI, the gap between designing and building keeps getting smaller. Working in the repository, turning a Figma flow into code to test an idea, fixing a screen detail without waiting for the next sprint: things that used to belong to the dev team are becoming part of designers' routine. I felt that market push too.",
+      },
+      {
+        type: 'paragraph',
+        text: "But a good prompt means turning the idea in your head into clear instructions. And even when the request is well written, the answer isn't always clear. Which files did Claude add, remove or change? How does that affect the project? And credits: does every task really need the most expensive model?",
+      },
+      {
+        type: 'paragraph',
+        text: "I didn't have those answers. Claude does tell you what it's doing, in the terminal and in the chat, but I watched the changes happen without understanding what they meant.",
+      },
+      {
+        type: 'paragraph',
+        text: "[agent-crew](https://github.com/akacaja/agent-crew) was born out of that discomfort. It's an open-source plugin for Claude Code (VS Code, Cursor, JetBrains or the terminal) that takes care of both ends: it starts by really understanding what you want to build and ends by explaining what was done, at your level of experience. In between, each stage uses the right model for the job. In this post I share how the idea came up, how it evolved and a step-by-step guide so you can try it.",
+      },
+      { type: 'heading', text: 'How the pipeline works' },
+      {
+        type: 'paragraph',
+        text: 'The idea came from reading how other people were working with agents. Instead of a loose request, they asked for a plan to be carried out in stages, each with its own agent. I tried that format on my own projects and built my own crew of agents, organized like a product team.',
+      },
+      {
+        type: 'paragraph',
+        text: "My pain was not understanding what was going on. I'd ask for a change, Claude would make it, and I'd end up with code that worked but that I couldn't explain. Reviewing it was impossible. And if something broke later, I wouldn't know where to start.",
+      },
+      {
+        type: 'paragraph',
+        text: "So agent-crew starts by showing the plan and only builds after you approve it. While it works, every stage shows up in the panel, so you know where the card is. At the end comes the mentor, which was what I missed most. Claude already tells you what it did, but in a programmer's language. The mentor translates which files changed, how and why, at your level of knowledge.",
+      },
+      {
+        type: 'paragraph',
+        text: "With that context, every card teaches me a bit of development. If you're already a dev, the same context helps you follow the changes without reading everything.",
+      },
+      {
+        type: 'paragraph',
+        text: 'Every request becomes a **card**, which goes through eight stages.',
+      },
+      {
+        type: 'image',
+        src: '/assets/articles/agent-crew-stages-en.svg',
+        alt: 'Diagram: every card goes through eight stages, each handled by the right Claude model, with a loop back to fix a problem found in testing or review.',
+        caption: 'agent-crew pipeline · 8 stages, 1 loop back for fixes',
+        aspectRatio: '760 / 384',
+      },
+      { type: 'heading', text: 'Why use different models?' },
+      { type: 'paragraph', text: 'Claude has three model families.' },
+      {
+        type: 'list',
+        items: [
+          "Opus reasons best, but it's the slowest and the most expensive.",
+          'Sonnet balances quality and cost.',
+          'Haiku is the fastest and the cheapest.',
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: "Using Opus for everything would be like asking the most senior person on the team to take screenshots. So it stays in the stages where a mistake is costly, like understanding the request, planning and reviewing. If one of them fails, everything else goes wrong. Sonnet builds and explains, following the plan Opus created and you approved. Haiku handles well-defined tasks, like reading the code, running the tests and writing the pull request description. If a model isn't available, the kit switches to a backup and lets you know in the panel.",
+      },
+      { type: 'heading', text: 'Conversation is design too' },
+      {
+        type: 'paragraph',
+        text: "Almost everything in agent-crew happens in a conversation. That's where I spent most of my design time.",
+      },
+      {
+        type: 'paragraph',
+        text: "It all starts with a quick setup, done once per project. The goal is to let the kit know who it's talking to, so it can adapt the explanations, the examples and the code. It asks about your preferred language, your level of experience with AI-assisted development, your field and the type of project. Any question can be skipped and changed later with commands like `/agent-crew:set-level`.",
+      },
+      {
+        type: 'paragraph',
+        text: "The design system the project should use is part of the setup too. It can come from Figma, an existing library or what's already in the code. If there's none, the kit builds a simple theme from your answers to four questions.",
+      },
+      {
+        type: 'paragraph',
+        text: "After the setup comes the part that solves the prompt pain. While the idea isn't 100% clear, agent-crew doesn't start writing code. Before planning, it lists what's still open in the request and asks. With your answers, it turns the idea in your head into a plan that makes sense, and that plan guides all the other agents.",
+      },
+      { type: 'heading', text: 'How to try it' },
+      {
+        type: 'paragraph',
+        text: "Use Claude Code wherever you like, in the Claude app, your IDE or the terminal. You don't need a GitHub account to use it.",
+      },
+      { type: 'paragraph', text: 'To install, follow these steps:' },
+      {
+        type: 'steps',
+        items: [
+          {
+            label: 'Install.',
+            text: 'Open Claude Code in your chosen environment and paste:',
+            code: 'Install agent-crew for me. In the terminal, run: claude plugin install agent-crew --marketplace akacaja/agent-crew\nIf that command doesn\'t work, first run "claude plugin marketplace add akacaja/agent-crew" and then "claude plugin install agent-crew@agent-crew".\nAt the end, tell me if it worked and what I need to do for the commands to show up.',
+            afterCode: 'The pipeline panel comes with it.',
+          },
+          {
+            label: 'Open an empty folder.',
+            text: 'Create a folder just for the test and open Claude Code in it, for example `hello-test`.',
+          },
+          {
+            label: 'Set up the project.',
+            text: 'Type `/agent-crew:start`. The kit asks for your language, then your level, your field, the project type and the design system. You can skip any question.',
+          },
+          {
+            label: 'Run your first card.',
+            text: 'Describe the task after the command:',
+            code: '/agent-crew:card I want a waitlist page for a recipe app. It needs a title, a short line about the app, an email field and a "Join the list" button. Use the project\'s theme and make it work well on mobile.',
+          },
+          {
+            label: 'Answer and approve.',
+            text: 'The planner will ask questions and then show the plan. When the panel says "Waiting for you", it\'s your turn.',
+          },
+          {
+            label: 'Read the mentor and see the result.',
+            text: 'At the end, it explains what was done and what to do next. To see the page working, ask:',
+            code: 'Run the project locally and tell me how to open it in the browser.',
+          },
+        ],
+      },
+      { type: 'heading', text: 'Commands worth knowing' },
+      {
+        type: 'table',
+        headers: ['Command', "What it's for"],
+        rows: [
+          ['`/agent-crew:card`', 'Starts a new task'],
+          ['`/agent-crew:mentor`', "Asks for an explanation of what's going on"],
+          ['`/agent-crew:pause` and `/agent-crew:resume`', 'Saves the card to continue another day'],
+          ['`/agent-crew:profile`', 'Shows your settings and how to change each one'],
+          [
+            '`/agent-crew:set-level`',
+            "Changes how detailed explanations are (there's also `set-language`, `set-area`, `set-project`, `set-design`)",
+          ],
+          ['`/crew-panel`', 'Opens the pipeline panel'],
+          ['`/crew-feedback`', 'Sends your opinion about the kit'],
+        ],
+      },
+      { type: 'heading', text: 'Next steps' },
+      {
+        type: 'paragraph',
+        text: "agent-crew is at version 0.9.6, and the idea is for it to evolve through real use. Every piece of feedback and every need that comes up can turn into a tweak or a new feature. So if you try it, tell me how it went.",
+      },
+      {
+        type: 'paragraph',
+        text: 'Right in Claude Code, type `/crew-feedback` to leave a comment, no GitHub account needed. Or, if you prefer, open an issue in the [repository](https://github.com/akacaja/agent-crew) explaining where you got stuck or what else you\'d like the kit to do.',
+      },
+    ],
+    contactTitle: home.en.contactTitle,
+    contact: home.en.contact,
+    footerRole: home.en.footerRole,
+    footerClockSuffix: home.en.footerClockSuffix,
+  },
+  pt: {
+    lang: 'pt',
+    slug: 'agent-crew',
+    backLabel: 'Voltar para Início',
+    title: 'Trazendo organização e clareza para o vibe coding com o plugin agent-crew',
+    subtitle: 'Como desenhei uma pipeline de agentes que mostra o plano, explica as etapas e o porquê de cada mudança no código',
+    readTime: '7 min de leitura',
+    date: '5 nov 2026',
+    tags: 'ai, claude code, agents',
+    body: [
+      {
+        type: 'image',
+        src: '/assets/articles/agent-crew-pipeline-pt.webp',
+        alt: 'O painel da pipeline do agent-crew dentro do Claude Code, aberto na etapa 4 de 8, Implementar.',
+        caption: 'O painel da pipeline, na etapa 4 de 8',
+        aspectRatio: '1600 / 940',
+      },
+      {
+        type: 'paragraph',
+        text: 'Com IA, a distância entre desenhar e construir está ficando cada vez menor. Mexer no repositório, transformar um fluxo do Figma em código para testar uma ideia, corrigir um detalhe de tela sem esperar a próxima sprint: coisas que antes ficavam com o time de desenvolvimento estão entrando na rotina dos designers. Eu senti esse empurrão do mercado também.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Só que um bom prompt exige transformar a ideia que está na sua cabeça em instruções claras. E, mesmo quando o pedido sai bem escrito, a resposta nem sempre é. Quais arquivos o Claude adicionou, removeu ou modificou? Como isso impacta o projeto? E os créditos: toda tarefa precisa mesmo do modelo mais caro?',
+      },
+      {
+        type: 'paragraph',
+        text: 'Eu não tinha essas respostas. O Claude até conta o que está fazendo, no terminal e na conversa, mas eu via as mudanças acontecendo sem entender o que significavam.',
+      },
+      {
+        type: 'paragraph',
+        text: 'O [agent-crew](https://github.com/akacaja/agent-crew) nasceu desse incômodo. É um plugin open source para o Claude Code (VS Code, Cursor, JetBrains ou terminal) que cuida das duas pontas: começa entendendo direito o que você quer construir e termina explicando o que foi feito, respeitando o seu nível de experiência. No meio, cada etapa usa o modelo certo para a tarefa. Neste artigo eu conto como a ideia surgiu, como ela evoluiu e o passo a passo para você testar.',
+      },
+      { type: 'heading', text: 'Como funciona a pipeline' },
+      {
+        type: 'paragraph',
+        text: 'A ideia veio ao ler como outras pessoas trabalhavam com agentes. Em vez de um pedido solto, elas pediam a execução de um plano, em etapas, cada uma com um agente. Testei esse formato nos meus projetos e montei a minha própria equipe de agentes, organizada como um time de produto.',
+      },
+      {
+        type: 'paragraph',
+        text: 'A minha dor era não entender o que estava acontecendo. Eu pedia uma mudança, o Claude fazia, e eu ficava com um código que funcionava, mas que eu não sabia explicar. Revisar era impossível. E, se algo quebrasse depois, eu não saberia por onde começar.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Então o agent-crew começa mostrando o plano e só constrói depois que você aprova. Enquanto trabalha, cada etapa aparece no painel, e você sabe em que ponto o card está. No fim, entra o mentor, que era o que mais me faltava. O Claude já conta o que fez, mas na linguagem de quem programa. O mentor traduz quais arquivos mudaram, como e por quê, respeitando o seu nível de conhecimento.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Com esse contexto, cada card me ensina um pouco de desenvolvimento. Se você já é dev, o mesmo contexto serve para acompanhar as mudanças sem precisar ler tudo.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Cada pedido vira um **card**, que passa por oito etapas.',
+      },
+      {
+        type: 'image',
+        src: '/assets/articles/agent-crew-stages-pt.svg',
+        alt: 'Diagrama: cada card passa por oito etapas, cada uma cuidada pelo modelo certo do Claude, com uma volta para corrigir um problema encontrado em teste ou revisão.',
+        caption: 'pipeline do agent-crew · 8 etapas, 1 volta para correção',
+        aspectRatio: '760 / 384',
+      },
+      { type: 'heading', text: 'Por que usar modelos diferentes?' },
+      { type: 'paragraph', text: 'O Claude tem três famílias de modelos.' },
+      {
+        type: 'list',
+        items: [
+          'O Opus é o que raciocina melhor, mas é o mais lento e o mais caro.',
+          'O Sonnet equilibra qualidade e custo.',
+          'O Haiku é o mais rápido e o mais barato.',
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: 'Usar o Opus em tudo seria como chamar a pessoa mais sênior do time para tirar print de tela. Por isso ele fica nas etapas em que um erro custa caro, como entender o pedido, planejar e revisar. Se uma delas falhar, todo o resto sai errado. O Sonnet constrói e explica, seguindo o plano que o Opus criou e você aprovou. O Haiku cuida das tarefas bem definidas, como ler o código, rodar os testes e escrever a descrição do pull request. Se um modelo não estiver disponível, o kit troca por um reserva e avisa no painel.',
+      },
+      { type: 'heading', text: 'Conversa também se desenha' },
+      {
+        type: 'paragraph',
+        text: 'Quase tudo no agent-crew acontece numa conversa. Por isso foi ali que passei mais tempo desenhando.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Tudo começa com um setup rápido, feito uma vez por projeto. O objetivo é deixar o kit saber com quem está falando, para adaptar as explicações, os exemplos e o código. Ele faz perguntas como idioma de preferência, nível de conhecimento em desenvolvimento com IA, área de atuação e o tipo de projeto. Qualquer pergunta pode ser pulada e ajustada depois, com comandos como `/agent-crew:set-level`.',
+      },
+      {
+        type: 'paragraph',
+        text: 'O sistema de design que deve ser utilizado no projeto também entra no setup. Pode vir do Figma, de uma biblioteca pronta ou do que já existe no código. Se não tiver nenhum, o kit monta um tema simples a partir das respostas a quatro perguntas.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Depois do setup, vem a parte que resolve a dor do prompt. Enquanto a ideia não está 100% clara, o agent-crew não começa a construir o código. Antes de planejar, ele lista o que ficou em aberto no pedido e pergunta. Com as respostas, transforma a ideia que estava na sua cabeça em um plano que faz sentido, e é esse plano que guia todos os outros agentes.',
+      },
+      { type: 'heading', text: 'Como testar?' },
+      {
+        type: 'paragraph',
+        text: 'Use o Claude Code onde preferir, seja no app do Claude, na sua IDE ou no terminal. Não é necessário ter uma conta no GitHub para usar.',
+      },
+      { type: 'paragraph', text: 'Para instalar, siga os passos:' },
+      {
+        type: 'steps',
+        items: [
+          {
+            label: 'Instale.',
+            text: 'Abra o Claude Code no ambiente escolhido e cole:',
+            code: 'Instale o agent-crew para mim. No terminal, rode: claude plugin install agent-crew --marketplace akacaja/agent-crew\nSe esse comando não funcionar, rode antes "claude plugin marketplace add akacaja/agent-crew" e depois "claude plugin install agent-crew@agent-crew".\nNo fim, me diga se deu certo e o que eu preciso fazer para os comandos aparecerem.',
+            afterCode: 'O painel da pipeline vem junto.',
+          },
+          {
+            label: 'Abra uma pasta vazia.',
+            text: 'Crie uma pasta só para o teste e abra o Claude Code nela, por exemplo `ola-teste`.',
+          },
+          {
+            label: 'Prepare o projeto.',
+            text: 'Digite `/agent-crew:start`. O kit pergunta o idioma, depois o seu nível, a sua área, o tipo de projeto e o sistema de design. Pode pular qualquer pergunta.',
+          },
+          {
+            label: 'Rode o primeiro card.',
+            text: 'Descreva a tarefa depois do comando:',
+            code: '/agent-crew:card Quero uma página de lista de espera para um app de receitas. Ela precisa de um título, uma frase curta sobre o app, um campo de e-mail e um botão "Quero entrar". Use o tema do projeto e deixe funcionando bem no celular.',
+          },
+          {
+            label: 'Responda e aprove.',
+            text: 'O planner vai fazer perguntas e depois mostrar o plano. Quando o painel disser "Aguardando você", é a sua vez.',
+          },
+          {
+            label: 'Leia o mentor e veja o resultado.',
+            text: 'No fim, ele explica o que foi feito e diz o que fazer agora. Para ver a página funcionando, peça:',
+            code: 'Rode o projeto localmente e me diga como abrir no navegador.',
+          },
+        ],
+      },
+      { type: 'heading', text: 'Comandos que vale conhecer' },
+      {
+        type: 'table',
+        headers: ['Comando', 'Para que serve'],
+        rows: [
+          ['`/agent-crew:card`', 'Começa uma tarefa nova'],
+          ['`/agent-crew:mentor`', 'Pede uma explicação sobre o que está acontecendo'],
+          ['`/agent-crew:pause` e `/agent-crew:resume`', 'Salva o card para continuar outro dia'],
+          ['`/agent-crew:profile`', 'Mostra as suas configurações e como mudar cada uma'],
+          [
+            '`/agent-crew:set-level`',
+            'Muda o nível das explicações (e há `set-language`, `set-area`, `set-project`, `set-design`)',
+          ],
+          ['`/crew-panel`', 'Abre o painel da pipeline'],
+          ['`/crew-feedback`', 'Manda a sua opinião sobre o kit'],
+        ],
+      },
+      { type: 'heading', text: 'Próximos passos' },
+      {
+        type: 'paragraph',
+        text: 'O agent-crew está na versão 0.9.6, e a ideia é que ele evolua a partir do uso de verdade. Cada feedback e cada necessidade que aparecer pode virar um ajuste ou uma funcionalidade nova. Por isso, se você testar, me conta como foi.',
+      },
+      {
+        type: 'paragraph',
+        text: 'No próprio Claude Code, digite `/crew-feedback` para escrever um comentário, sem precisar de uma conta no GitHub. Ou, se preferir, abra uma issue no [repositório](https://github.com/akacaja/agent-crew) explicando onde travou ou o que mais você gostaria que o kit fizesse.',
       },
     ],
     contactTitle: home.pt.contactTitle,

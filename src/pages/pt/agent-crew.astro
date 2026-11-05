@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleView from '../../components/ArticleView.astro';
+import { agentCrew } from '../../content/articles';
+
+const copy = agentCrew.pt;
+---
+
+<BaseLayout
+  lang="pt"
+  title={`${copy.title} — Carolina Cajazeira`}
+  description={copy.subtitle}
+  enHref="/agent-crew"
+  ptHref="/pt/agent-crew"
+  footerRole={copy.footerRole}
+  footerClockSuffix={copy.footerClockSuffix}
+>
+  <ArticleView copy={copy} />
+</BaseLayout>

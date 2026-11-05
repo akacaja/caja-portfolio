@@ -10,6 +10,18 @@ interface Props {
 }
 const { copy } = Astro.props;
 const homeHref = copy.lang === 'en' ? '/' : '/pt/';
+
+// Tiny inline markup for body copy: **bold**, `code`, [label](url).
+function renderInline(text: string): string {
+  const escaped = text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+  return escaped
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+}
 ---
 
 <section class="headline">
@@ -35,13 +47,13 @@ const homeHref = copy.lang === 'en' ? '/' : '/pt/';
       return <h2>{block.text}</h2>;
     }
     if (block.type === 'paragraph') {
-      return <p>{block.text}</p>;
+      return <p set:html={renderInline(block.text)} />;
     }
     if (block.type === 'list') {
       return (
         <ul>
           {block.items.map((item) => (
-            <li>{item}</li>
+            <li set:html={renderInline(item)} />
           ))}
         </ul>
       );
@@ -54,12 +66,53 @@ const homeHref = copy.lang === 'en' ? '/' : '/pt/';
         </figure>
       );
     }
+    if (block.type === 'steps') {
+      return (
+        <ol class="steps">
+          {block.items.map((item) => (
+            <li>
+              <p>
+                <strong>{item.label}</strong> <span set:html={renderInline(item.text)} />
+              </p>
+              {item.code && <pre class="code-block"><code>{item.code}</code></pre>}
+              {item.afterCode && <p set:html={renderInline(item.afterCode)} />}
+            </li>
+          ))}
+        </ol>
+      );
+    }
+    if (block.type === 'table') {
+      return (
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                {block.headers.map((h) => (
+                  <th set:html={renderInline(h)} />
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {block.rows.map((row) => (
+                <tr>
+                  {row.map((cell) => (
+                    <td set:html={renderInline(cell)} />
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+    }
     return null;
   })}
-  <a class="source-link" href={copy.sourceHref} target="_blank" rel="noopener noreferrer">
-    <Icon name="medium" size={16} />
-    <span>{copy.sourceLabel}</span>
-  </a>
+  {copy.sourceHref && copy.sourceLabel && (
+    <a class="source-link" href={copy.sourceHref} target="_blank" rel="noopener noreferrer">
+      <Icon name="medium" size={16} />
+      <span>{copy.sourceLabel}</span>
+    </a>
+  )}
 </article>
 
 <section class="contact">
@@ -183,6 +236,101 @@ const homeHref = copy.lang === 'en' ? '/' : '/pt/';
     line-height: 1.5;
     letter-spacing: 0.02em;
     color: var(--color-text);
+  }
+
+  .body :global(a) {
+    color: var(--color-text);
+    text-decoration-line: underline;
+    text-decoration-color: var(--color-text-faint);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.15s ease;
+  }
+
+  .body :global(a:hover),
+  .body :global(a:focus-visible) {
+    text-decoration-color: currentColor;
+  }
+
+  .body :global(code) {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+    font-size: 0.88em;
+    background: var(--color-surface-hover);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    padding: 0.1em 0.4em;
+  }
+
+  .body :global(.steps) {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .body :global(.steps li) {
+    padding-left: 4px;
+  }
+
+  .body :global(.steps li) :global(p) {
+    font-size: var(--text-body);
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+    color: var(--color-text);
+  }
+
+  .body :global(.code-block) {
+    margin: 12px 0 0;
+    padding: 16px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    overflow-x: auto;
+  }
+
+  .body :global(.code-block code) {
+    display: block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: var(--color-text);
+    background: none;
+    border: none;
+    padding: 0;
+  }
+
+  .body :global(.table-wrap) {
+    margin: 0;
+    overflow-x: auto;
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-sm);
+  }
+
+  .body :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-label);
+  }
+
+  .body :global(th),
+  .body :global(td) {
+    text-align: left;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--color-divider);
+    color: var(--color-text);
+    vertical-align: top;
+  }
+
+  .body :global(tr:last-child) :global(td) {
+    border-bottom: none;
+  }
+
+  .body :global(th) {
+    font-weight: 600;
+    color: var(--color-text-muted);
+    background: var(--color-surface-hover);
   }
 
   .body :global(.media) {

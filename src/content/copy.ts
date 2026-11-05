@@ -87,6 +87,14 @@ export const home: Record<Lang, HomeCopy> = {
     articlesTitle: 'Articles',
     articles: [
       {
+        slug: 'agent-crew',
+        readTime: '7 min read',
+        date: 'November 5, 2026',
+        tags: 'ai, claude code, agents',
+        title: 'Bringing order and clarity to vibe coding with the agent-crew plugin',
+        excerpt: 'How I designed an agent pipeline that shows the plan, explains every step and the why behind every code change',
+      },
+      {
         slug: 'design-systems-claude',
         readTime: '5 min read',
         date: 'May 12, 2026',
@@ -143,6 +151,14 @@ export const home: Record<Lang, HomeCopy> = {
     ],
     articlesTitle: 'Artigos',
     articles: [
+      {
+        slug: 'agent-crew',
+        readTime: '7 min de leitura',
+        date: '5 nov 2026',
+        tags: 'ai, claude code, agents',
+        title: 'Trazendo organização e clareza para o vibe coding com o plugin agent-crew',
+        excerpt: 'Como desenhei uma pipeline de agentes que mostra o plano, explica as etapas e o porquê de cada mudança no código',
+      },
       {
         slug: 'design-systems-claude',
         readTime: '5 min de leitura',
