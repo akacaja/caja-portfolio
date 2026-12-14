@@ -1,6 +1,6 @@
 /* ====================================================================
-   Tiny i18n. Two locales: pt (default) and en.
-   Routes: /...path  → pt;  /en/...path  → en.
+   Tiny i18n. Two locales: en (default) and pt.
+   Routes: /...path  → en;  /pt/...path  → pt.
    Use t(dict, locale, key) in server components, or pull dict.<locale>
    directly. Keep this file minimal — no runtime engine needed.
    ==================================================================== */
@@ -317,7 +317,7 @@ export const dict = {
 
 export function localizedPath(locale: Locale, path: string): string {
   const clean = path.startsWith("/") ? path : `/${path}`;
-  return locale === "en" ? `/en${clean === "/" ? "" : clean}` : clean;
+  return locale === "pt" ? `/pt${clean === "/" ? "" : clean}` : clean;
 }
 
 export function altLocale(locale: Locale): Locale {

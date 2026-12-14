@@ -33,7 +33,7 @@ export function caseStudyMetadata(slug: string, locale: Locale): Metadata {
     description: c.subtitle,
     alternates: {
       canonical: `${SITE.url}${localizedPath(locale, `/work/${slug}`)}`,
-      languages: { pt: `/work/${slug}`, en: `/en/work/${slug}` },
+      languages: { en: `/work/${slug}`, pt: `/pt/work/${slug}` },
     },
     openGraph: { title, description: c.subtitle },
   };

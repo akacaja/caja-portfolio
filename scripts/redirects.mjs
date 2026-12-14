@@ -8,16 +8,17 @@ const CASES = ["mapbiomas", "drip", "documents"];
 const ARTICLES = ["agent-crew", "design-systems-claude"];
 
 const map = {
-  // portfólio antigo (Astro): inglês na raiz, português em /pt
-  ...Object.fromEntries(CASES.flatMap((s) => [[`/${s}`, `/en/work/${s}`], [`/pt/${s}`, `/work/${s}`]])),
-  ...Object.fromEntries(ARTICLES.flatMap((s) => [[`/${s}`, `/en/writing/${s}`], [`/pt/${s}`, `/writing/${s}`]])),
-  "/pt": "/",
-  "/contato": "/",
+  // portfólio antigo (Astro): mesmo formato de idioma (inglês na raiz, português em /pt),
+  // mas os cases agora ficam em /work/ e os artigos em /writing/
+  ...Object.fromEntries(CASES.flatMap((s) => [[`/${s}`, `/work/${s}`], [`/pt/${s}`, `/pt/work/${s}`]])),
+  ...Object.fromEntries(ARTICLES.flatMap((s) => [[`/${s}`, `/writing/${s}`], [`/pt/${s}`, `/pt/writing/${s}`]])),
+  "/contato": "/pt",
+  "/en": "/",
   // páginas escondidas por enquanto: levam para a Home
   ...Object.fromEntries(
     ["/about", "/contact", "/lab", "/writing", "/projetos", "/projects", "/greg-preview"].flatMap((p) => [
       [p, "/"],
-      [`/en${p}`, "/en"],
+      [`/pt${p}`, "/pt"],
     ]),
   ),
 };

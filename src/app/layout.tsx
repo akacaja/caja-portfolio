@@ -44,14 +44,14 @@ export const metadata: Metadata = {
     images: [{ url: SITE.defaultOgImage, width: 1200, height: 630 }],
   },
   twitter: { card: "summary_large_image" },
-  alternates: { canonical: SITE.url, languages: { pt: SITE.url, en: `${SITE.url}/en` } },
+  alternates: { canonical: SITE.url, languages: { en: SITE.url, pt: `${SITE.url}/pt` } },
   robots: { index: true, follow: true },
   icons: { icon: "/favicon.svg", apple: "/apple-touch-icon.png" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt" className={`${dmSans.variable} ${inter.variable} ${dmMono.variable} ${dmSerif.variable}`}>
+    <html lang="en" className={`${dmSans.variable} ${inter.variable} ${dmMono.variable} ${dmSerif.variable}`}>
       <body>
         <a className="skip-link" href="#main">Skip to content</a>
         <script

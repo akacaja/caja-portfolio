@@ -13,14 +13,19 @@ const IN_MS = 700;
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function pathFor(pathname: string, target: Locale) {
-  const stripped = pathname.startsWith("/en") ? pathname.slice(3) || "/" : pathname;
-  return target === "en" ? `/en${stripped === "/" ? "" : stripped}` : stripped;
+  const stripped = /^\/pt(\/|$)/.test(pathname) ? pathname.slice(3) || "/" : pathname;
+  return target === "pt" ? `/pt${stripped === "/" ? "" : stripped}` : stripped;
 }
 
 /** variant "plain": sem borda, idioma ativo em negrito e "EN | PT" (Home e cases) */
 export function LangToggle({ locale, variant }: { locale: Locale; variant?: "plain" }) {
   const pathname = usePathname() ?? "/";
   const router = useRouter();
+
+  // <html lang> acompanha o idioma da página (o layout é um só para os dois)
+  useEffect(() => {
+    document.documentElement.lang = locale === "pt" ? "pt-BR" : "en";
+  }, [locale]);
 
   // deixa a página do outro idioma pronta, para a troca ser imediata
   useEffect(() => {

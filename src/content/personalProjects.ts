@@ -17,7 +17,7 @@ export const personalProjects: Record<Lang, PersonalProject[]> = {
       id: "agent-crew",
       title: "agent-crew",
       description: "The automated pipeline for vibe coding.",
-      href: "/en/writing/agent-crew",
+      href: "/writing/agent-crew",
     },
     {
       id: "snake-game",
@@ -30,7 +30,7 @@ export const personalProjects: Record<Lang, PersonalProject[]> = {
       id: "agent-crew",
       title: "agent-crew",
       description: "O pipeline automatizado para vibe coding.",
-      href: "/writing/agent-crew",
+      href: "/pt/writing/agent-crew",
     },
     {
       id: "snake-game",

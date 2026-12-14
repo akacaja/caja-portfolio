@@ -12,16 +12,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   for (const p of staticPaths) {
     out.push({ url: `${base}${p}`, changeFrequency: "weekly", priority: p === "" ? 1 : 0.7 });
-    out.push({ url: `${base}/en${p}`, changeFrequency: "weekly", priority: 0.6 });
+    out.push({ url: `${base}/pt${p}`, changeFrequency: "weekly", priority: 0.6 });
   }
 
   for (const slug of CASE_SLUGS) {
     out.push({ url: `${base}/work/${slug}`, changeFrequency: "monthly", priority: 0.8 });
-    out.push({ url: `${base}/en/work/${slug}`, changeFrequency: "monthly", priority: 0.6 });
+    out.push({ url: `${base}/pt/work/${slug}`, changeFrequency: "monthly", priority: 0.6 });
   }
   for (const slug of ARTICLE_SLUGS) {
     out.push({ url: `${base}/writing/${slug}`, changeFrequency: "monthly", priority: 0.7 });
-    out.push({ url: `${base}/en/writing/${slug}`, changeFrequency: "monthly", priority: 0.5 });
+    out.push({ url: `${base}/pt/writing/${slug}`, changeFrequency: "monthly", priority: 0.5 });
   }
   return out;
 }

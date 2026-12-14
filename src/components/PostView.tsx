@@ -22,7 +22,7 @@ export function postMetadata(slug: string, locale: Locale): Metadata {
     description: a.subtitle,
     alternates: {
       canonical: `${SITE.url}${localizedPath(locale, `/writing/${slug}`)}`,
-      languages: { pt: `/writing/${slug}`, en: `/en/writing/${slug}` },
+      languages: { en: `/writing/${slug}`, pt: `/pt/writing/${slug}` },
     },
     openGraph: { title: a.title, description: a.subtitle, type: "article" },
   };
