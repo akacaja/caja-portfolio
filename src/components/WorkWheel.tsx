@@ -540,19 +540,252 @@ export function WorkWheel({
         </div>
       </div>
 
-      {/* Telas menores: lista simples */}
-      <div className="ww-stack">
-        <h2 className="ww-title">{title}</h2>
-        {projects.map((p) => (
-          <article key={p.id} className="ww-stack-item">
-            <Thumb project={p} href={p.href} />
-            <div className="ww-info">
-              <Info project={p} readLabel={readLabel} />
+      {/* Telas menores: a mesma roda, deitada (centro abaixo da tela), girando com o dedo */}
+      <MobileWheel projects={projects} title={title} readLabel={readLabel} />
+    </section>
+  );
+}
+
+/* --- Roda no celular ---
+   O centro da roda fica abaixo da tela: o projeto ativo no meio, em pé, e os
+   vizinhos inclinados nas laterais, cortados pela borda. Arrastar para o lado
+   gira a roda (sem fim) e ela sempre para num projeto; a página continua
+   rolando normalmente para cima e para baixo. */
+const M_STEP_DEG = 10; // ângulo entre vizinhos
+const M_SIDE_SCALE = 0.86; // tamanho dos vizinhos
+const M_GAP = 12; // espaço entre o ativo e o vizinho (px)
+
+function MobileWheel({ projects, title, readLabel }: { projects: WheelProject[]; title: string; readLabel: string }) {
+  const n = projects.length;
+  const m = n > 0 ? n * Math.ceil(6 / n) : 0;
+  const stageRef = useRef<HTMLDivElement>(null);
+  const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const rotateRef = useRef<(steps: number) => void>(() => {});
+  const [activeSlot, setActiveSlot] = useState(0);
+  const active = n > 0 ? activeSlot % n : 0;
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage || n === 0) return;
+    const mobile = window.matchMedia("(max-width: 999px)");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const step = (M_STEP_DEG * Math.PI) / 180;
+
+    let pos = 0;
+    let vel = 0;
+    let goal = 0;
+    let raf = 0;
+    let last = 0;
+    let shown = -1;
+    let w = 300; // largura do thumb
+
+    let pressed = false;
+    let dragging = false;
+    let suppressClick = false;
+    let startX = 0;
+    let startY = 0;
+    let startGoal = 0;
+    let lastX = 0;
+    let lastT = 0;
+    let dragVel = 0;
+
+    const measure = () => {
+      const t = stage.querySelector<HTMLElement>(".ww-thumb");
+      if (t) w = t.offsetWidth;
+    };
+
+    const paint = () => {
+      // raio que deixa M_GAP px entre o ativo e o vizinho
+      const R = (w / 2 + M_GAP + (M_SIDE_SCALE * w) / 2) / Math.sin(step);
+      for (let j = 0; j < m; j++) {
+        const el = itemRefs.current[j];
+        if (!el) continue;
+        const d = mod(j - pos + m / 2, m) - m / 2;
+        const ad = Math.abs(d);
+        if (ad > 2.2) {
+          el.style.visibility = "hidden";
+          continue;
+        }
+        el.style.visibility = "";
+        const a = d * step;
+        const s = 1 - (1 - M_SIDE_SCALE) * Math.min(1, ad);
+        const dx = R * Math.sin(a);
+        const dy = R * (1 - Math.cos(a));
+        el.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) rotate(${(d * M_STEP_DEG).toFixed(3)}deg) scale(${s.toFixed(4)})`;
+        el.style.zIndex = String(100 - Math.round(ad * 10));
+      }
+      const now = mod(Math.round(pos), m);
+      if (now !== shown) {
+        shown = now;
+        setActiveSlot(now);
+      }
+    };
+
+    const frame = (ms: number) => {
+      const t = ms / 1000;
+      const dt = Math.min(0.033, last ? t - last : 0.016);
+      last = t;
+      if (reduced) {
+        pos = goal;
+        vel = 0;
+      } else {
+        const k = dragging ? 320 : 120;
+        const c = 2 * Math.sqrt(k);
+        vel += (k * (goal - pos) - c * vel) * dt;
+        pos += vel * dt;
+      }
+      paint();
+      if (!dragging && Math.abs(goal - pos) < 0.0005 && Math.abs(vel) < 0.0005) {
+        pos = goal;
+        paint();
+        raf = 0;
+        last = 0;
+        return;
+      }
+      raf = requestAnimationFrame(frame);
+    };
+    const kick = () => {
+      if (!mobile.matches) return;
+      if (!raf) raf = requestAnimationFrame(frame);
+    };
+
+    rotateRef.current = (steps: number) => {
+      goal = Math.round(goal) + steps;
+      kick();
+    };
+
+    // arrastar na horizontal gira; na vertical, a página rola (touch-action: pan-y)
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      pressed = true;
+      dragging = false;
+      suppressClick = false;
+      startX = lastX = e.clientX;
+      startY = e.clientY;
+      lastT = performance.now();
+      startGoal = goal;
+      dragVel = 0;
+    };
+    const onMove = (e: PointerEvent) => {
+      if (!pressed) return;
+      const dx = e.clientX - startX;
+      if (!dragging) {
+        if (Math.abs(dx) < 6) return;
+        if (Math.abs(e.clientY - startY) > Math.abs(dx)) {
+          pressed = false; // gesto vertical: é a página rolando
+          return;
+        }
+        dragging = true;
+        suppressClick = true;
+        stage.setPointerCapture(e.pointerId);
+      }
+      const pxPerItem = w * 0.9;
+      // arrastar para a esquerda traz o próximo projeto
+      goal = startGoal - dx / pxPerItem;
+      const now = performance.now();
+      const dt = Math.max(1, now - lastT) / 1000;
+      dragVel = 0.8 * dragVel + 0.2 * (-(e.clientX - lastX) / pxPerItem / dt);
+      lastX = e.clientX;
+      lastT = now;
+      kick();
+    };
+    const onUp = (e: PointerEvent) => {
+      if (!pressed) return;
+      pressed = false;
+      if (!dragging) return;
+      dragging = false;
+      if (stage.hasPointerCapture(e.pointerId)) stage.releasePointerCapture(e.pointerId);
+      // um "peteleco" rápido já leva ao vizinho, nunca pula mais de um
+      const fling = Math.max(-0.6, Math.min(0.6, dragVel * 0.18));
+      goal = Math.round(goal + fling);
+      kick();
+    };
+    const onClickCapture = (e: MouseEvent) => {
+      if (suppressClick) {
+        e.preventDefault();
+        e.stopPropagation();
+        suppressClick = false;
+      }
+    };
+    const onResize = () => {
+      measure();
+      paint();
+    };
+
+    measure();
+    paint();
+    stage.addEventListener("pointerdown", onDown);
+    stage.addEventListener("pointermove", onMove);
+    stage.addEventListener("pointerup", onUp);
+    stage.addEventListener("pointercancel", onUp);
+    stage.addEventListener("click", onClickCapture, true);
+    window.addEventListener("resize", onResize);
+    mobile.addEventListener("change", onResize);
+    return () => {
+      cancelAnimationFrame(raf);
+      stage.removeEventListener("pointerdown", onDown);
+      stage.removeEventListener("pointermove", onMove);
+      stage.removeEventListener("pointerup", onUp);
+      stage.removeEventListener("pointercancel", onUp);
+      stage.removeEventListener("click", onClickCapture, true);
+      window.removeEventListener("resize", onResize);
+      mobile.removeEventListener("change", onResize);
+    };
+  }, [n, m]);
+
+  const goTo = (i: number) => {
+    let delta = mod(i - active, n);
+    if (delta > n / 2) delta -= n;
+    rotateRef.current(delta);
+  };
+  const slotOffset = (j: number) => mod(j - activeSlot + m / 2, m) - m / 2;
+
+  if (n === 0) return null;
+  const p = projects[active];
+
+  return (
+    <div className="ww-m">
+      <h2 className="ww-title ww-m-title">{title}</h2>
+      <div ref={stageRef} className="ww-m-stage" aria-roledescription="carousel">
+        {Array.from({ length: m }, (_, j) => {
+          const proj = projects[j % n];
+          const isActive = j === activeSlot;
+          const off = slotOffset(j);
+          return (
+            <div
+              key={j}
+              ref={(el) => {
+                itemRefs.current[j] = el;
+              }}
+              className="ww-m-item"
+              aria-hidden={!isActive}
+            >
+              <Thumb
+                project={proj}
+                href={isActive ? proj.href : undefined}
+                onSelect={isActive ? undefined : () => rotateRef.current(Math.round(off))}
+                tabIndex={isActive ? 0 : -1}
+              />
             </div>
-          </article>
+          );
+        })}
+      </div>
+      <div className="ww-m-dots">
+        {projects.map((proj, i) => (
+          <button
+            key={proj.id}
+            type="button"
+            className={`ww-m-dot${i === active ? " is-active" : ""}`}
+            aria-label={proj.name}
+            aria-current={i === active ? "true" : undefined}
+            onClick={() => goTo(i)}
+          />
         ))}
       </div>
-    </section>
+      <div key={p.id} className="ww-info ww-m-info" aria-live="polite">
+        <Info project={p} readLabel={readLabel} />
+      </div>
+    </div>
   );
 }
 
