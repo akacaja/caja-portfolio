@@ -54,9 +54,7 @@ export async function HomeView({ locale }: { locale: Locale }) {
               <h1 className="hm-hi">{t.hi}</h1>
               <p className="hm-paragraph">{t.intro}</p>
             </div>
-            <Link href={localizedPath(locale, "/about")} className="pill-btn">
-              {t.cta_about}
-            </Link>
+            {/* "Sobre mim" volta quando a página nova de About existir */}
           </div>
         </section>
 
@@ -99,7 +97,7 @@ export async function HomeView({ locale }: { locale: Locale }) {
 
         {/* Artigos */}
         {articles.length > 0 && (
-          <section className="hm-section">
+          <section className="hm-section" id="articles">
             <h2 className="hm-section-title">{t.articles}</h2>
             <div className="hm-posts">
               {articles.map((post) => {

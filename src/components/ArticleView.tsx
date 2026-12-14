@@ -40,7 +40,7 @@ export async function ArticleView({ slug, locale }: { slug: string; locale: Loca
       <Header locale={locale} />
       <main id="main">
         <article className="article-wrap" id="articleBody">
-          <Link className="art-back" href={localizedPath(locale, "/writing")}>
+          <Link className="art-back" href={`${localizedPath(locale, "/")}#articles`}>
             {t.backToList}
           </Link>
 

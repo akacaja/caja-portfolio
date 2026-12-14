@@ -15,6 +15,11 @@ const nextConfig = {
         { source: `/pt/${slug}`, destination: `/writing/${slug}`, permanent: true },
       ]),
       { source: "/pt", destination: "/", permanent: true },
+      // Páginas antigas, escondidas por enquanto: levam para a Home
+      ...["/about", "/contact", "/lab", "/writing", "/projetos", "/projects", "/greg-preview"].flatMap((p) => [
+        { source: p, destination: "/", permanent: false },
+        { source: `/en${p}`, destination: "/en", permanent: false },
+      ]),
     ];
   },
   images: {
