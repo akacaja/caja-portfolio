@@ -1,5 +1,6 @@
 "use client";
 
+import { ThumbMedia } from "@/components/ThumbMedia";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
@@ -29,6 +30,7 @@ export type WheelProject = {
   summary: string | null;
   year: number | string | null;
   thumbnail: string | null;
+  thumbVideo?: { mp4: string; webm?: string } | null;
   color: string | null;
 };
 
@@ -566,8 +568,7 @@ function Thumb({
   tabIndex?: number;
 }) {
   const inner = project.thumbnail ? (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src={project.thumbnail} alt="" loading="lazy" draggable={false} />
+    <ThumbMedia src={project.thumbnail} video={project.thumbVideo} draggable={false} />
   ) : (
     <span className="ww-thumb-empty" aria-hidden />
   );

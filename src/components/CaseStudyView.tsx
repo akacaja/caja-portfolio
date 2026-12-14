@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { Fragment } from "react";
 import { Header } from "@/components/Header";
 import { SiteFooter } from "@/components/SiteFooter";
+import { ThumbMedia } from "@/components/ThumbMedia";
 import {
   ACCENT_COLORS,
   CASE_SLUGS,
@@ -11,6 +12,7 @@ import {
   getCaseStudy,
   home,
   thumbSrc,
+  thumbVideo,
   type CaseBlock,
   type CaseMedia,
 } from "@/content";
@@ -258,8 +260,7 @@ export function CaseStudyView({ slug, locale }: { slug: string; locale: Locale }
               {related.map((r) => (
                 <Link key={r.slug} href={localizedPath(locale, `/work/${r.slug}`)} className="hm-card cst-card">
                   <div className="cst-card-thumb" style={{ background: ACCENT_COLORS[r.accent] }}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={thumbSrc(r.thumb)} alt="" loading="lazy" />
+                    <ThumbMedia src={thumbSrc(r.thumb)} video={thumbVideo(r.thumb)} />
                   </div>
                   <div className="hm-card-info">
                     {r.tags.length > 0 && <p className="hm-card-meta">{r.tags.join(" • ")}</p>}

@@ -3853,8 +3853,8 @@ html[lang="pt"] .hero-title { font-size: clamp(36px, 4.5vw, 68px); }
   cursor: pointer;
   padding: 0;
 }
-.ww-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease-out); }
-a.ww-thumb:hover img { transform: scale(1.02); }
+.ww-thumb img, .ww-thumb video { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease-out); }
+a.ww-thumb:hover img, a.ww-thumb:hover video { transform: scale(1.02); }
 .ww-thumb:focus-visible { outline: 2px solid var(--hm-ink); outline-offset: 4px; }
 .ww-thumb-empty { position: absolute; inset: 0; }
 .ww-wheel.is-dragging { cursor: grabbing; }
@@ -4165,8 +4165,8 @@ a.ww-thumb:hover img { transform: scale(1.02); }
 /* título e descrição ocupam a largura inteira da imagem */
 .cst-card .hm-card-info { max-width: none; }
 .cst-card-thumb { height: 340px; border-radius: 16px; overflow: hidden; }
-.cst-card-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s var(--ease-out, ease-out); }
-.cst-card:hover .cst-card-thumb img { transform: scale(1.02); }
+.cst-card-thumb img, .cst-card-thumb video { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s var(--ease-out, ease-out); }
+.cst-card:hover .cst-card-thumb img, .cst-card:hover .cst-card-thumb video { transform: scale(1.02); }
 .cst-card:focus-visible { outline: 2px solid var(--hm-ink); outline-offset: 4px; border-radius: 16px; }
 .cst-card-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cst-card-desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
@@ -4182,7 +4182,7 @@ a.ww-thumb:hover img { transform: scale(1.02); }
   .cst-subtitle { font-size: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hc-back img, .cst-card-thumb img { transition: none; }
+  .hc-back img, .cst-card-thumb img, .cst-card-thumb video { transition: none; }
 }
 /* Figma: linha do header com 32px; o seletor de idioma (40px) transborda 4px para cima e para baixo */
 .site-header--case .brand { display: flex; align-items: center; height: 32px; }

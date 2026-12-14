@@ -5,6 +5,8 @@
      (fonte principal; basta salvar o arquivo para a página atualizar);
    - cases/legacy.ts: cases ainda no formato antigo (caseStudies.ts),
      usados enquanto não houver o .md. */
+import fs from "node:fs";
+import path from "node:path";
 import type { Locale } from "@/lib/i18n";
 import { home } from "./copy";
 import { mapbiomas, documents } from "./cases/legacy";
@@ -51,3 +53,16 @@ export const ACCENT_COLORS = {
 } as const;
 
 export const thumbSrc = (thumb: string) => `/assets/thumb-${thumb}.png`;
+
+/** Thumb em vídeo: thumb-<slug>.mp4 (e .webm) na pasta de mídia do case, se existir.
+    A imagem PNG continua como pôster, enquanto o vídeo carrega. */
+export function thumbVideo(thumb: string): { mp4: string; webm?: string } | null {
+  const pub = path.join(process.cwd(), "public");
+  for (const dir of [`/assets/v2/${thumb}.pt`, `/assets/v2/${thumb}.en`, `/assets/v2/${thumb}`]) {
+    const mp4 = `${dir}/thumb-${thumb}.mp4`;
+    if (!fs.existsSync(path.join(pub, mp4))) continue;
+    const webm = mp4.replace(/\.mp4$/, ".webm");
+    return { mp4, webm: fs.existsSync(path.join(pub, webm)) ? webm : undefined };
+  }
+  return null;
+}
