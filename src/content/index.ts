@@ -33,6 +33,12 @@ export function getCaseStudy(slug: string, locale: Locale): CaseContent | null {
   return LEGACY_CASES[slug as keyof typeof LEGACY_CASES]?.[locale] ?? null;
 }
 
+/** Tags do case: empresa • tipo • ano. Sem empresa e tipo, usa a categoria (domain) */
+export function caseTags(c: CaseContent): string[] {
+  const tags = c.company || c.projectType ? [c.company, c.projectType, c.year] : [c.category, c.year];
+  return tags.filter((t): t is string => !!t).map(String);
+}
+
 export function getArticle(slug: string, locale: Locale): ArticleCopy | null {
   return ARTICLES[slug as keyof typeof ARTICLES]?.[locale] ?? null;
 }

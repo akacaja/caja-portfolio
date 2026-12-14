@@ -23,7 +23,8 @@ export type WheelProject = {
   id: string;
   href: string;
   name: string; // nome curto, na lista (ex.: "Questrade")
-  category: string | null; // ex.: "Fintech"
+  category: string | null; // tipo do projeto, na lista (ex.: "Self-service flow")
+  tags: string[]; // linha acima do título: empresa • tipo • ano
   title: string;
   summary: string | null;
   year: number | string | null;
@@ -594,7 +595,7 @@ function Info({
   readLabel: string;
   tabIndex?: number;
 }) {
-  const meta = [project.category, project.year].filter(Boolean);
+  const meta = project.tags;
   return (
     <>
       <div className="ww-info-text">

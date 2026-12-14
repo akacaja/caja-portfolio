@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Header } from "@/components/Header";
 import { WorkWheel, type WheelProject } from "@/components/WorkWheel";
 import { dict, type Locale, localizedPath } from "@/lib/i18n";
-import { ACCENT_COLORS, getCaseStudy, home, personalProjects, thumbSrc } from "@/content";
+import { ACCENT_COLORS, caseTags, getCaseStudy, home, personalProjects, thumbSrc } from "@/content";
 import { SiteFooter } from "@/components/SiteFooter";
 
 export const revalidate = 60;
@@ -22,7 +22,8 @@ export async function HomeView({ locale }: { locale: Locale }) {
         id: p.slug,
         href: localizedPath(locale, `/work/${p.slug}`),
         name: c?.client ?? p.client,
-        category: c?.category ?? p.category,
+        category: c?.projectType || c?.category || p.category,
+        tags: c ? caseTags(c) : [p.category, p.year].filter(Boolean).map(String),
         title: c?.title ?? p.title,
         summary: c?.subtitle ?? p.description,
         year: c?.year ?? p.year,

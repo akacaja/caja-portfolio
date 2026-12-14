@@ -7,6 +7,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import {
   ACCENT_COLORS,
   CASE_SLUGS,
+  caseTags,
   getCaseStudy,
   home,
   thumbSrc,
@@ -198,7 +199,7 @@ export function CaseStudyView({ slug, locale }: { slug: string; locale: Locale }
     .map((s) => {
       const rc = getCaseStudy(s, locale);
       const card = home[locale].projects.find((p) => p.slug === s);
-      return rc && card ? { slug: s, title: rc.title, desc: rc.subtitle, accent: card.accent, thumb: card.thumb } : null;
+      return rc && card ? { slug: s, tags: caseTags(rc), title: rc.title, desc: rc.subtitle, accent: card.accent, thumb: card.thumb } : null;
     })
     .filter((r): r is NonNullable<typeof r> => r !== null)
     .slice(0, 2);
@@ -210,15 +211,12 @@ export function CaseStudyView({ slug, locale }: { slug: string; locale: Locale }
         <article className="cst-content">
           <header className="cst-head">
             <p className="cst-tags">
-              {/* empresa • tipo • ano; sem empresa e tipo, usa a categoria (domain) */}
-              {(c.company || c.projectType ? [c.company, c.projectType, c.year] : [c.category, c.year])
-                .filter(Boolean)
-                .map((tag, i) => (
-                  <Fragment key={i}>
-                    {i > 0 && <span aria-hidden>•</span>}
-                    <span>{tag}</span>
-                  </Fragment>
-                ))}
+              {caseTags(c).map((tag, i) => (
+                <Fragment key={i}>
+                  {i > 0 && <span aria-hidden>•</span>}
+                  <span>{tag}</span>
+                </Fragment>
+              ))}
             </p>
             <div className="cst-head-text">
               <h1 className="cst-title">{c.title}</h1>
@@ -264,6 +262,7 @@ export function CaseStudyView({ slug, locale }: { slug: string; locale: Locale }
                     <img src={thumbSrc(r.thumb)} alt="" loading="lazy" />
                   </div>
                   <div className="hm-card-info">
+                    {r.tags.length > 0 && <p className="hm-card-meta">{r.tags.join(" • ")}</p>}
                     <h3 className="hm-card-title cst-card-title">{r.title}</h3>
                     <p className="hm-card-desc cst-card-desc">{r.desc}</p>
                   </div>
