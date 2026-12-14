@@ -33,7 +33,9 @@ export async function HomeView({ locale }: { locale: Locale }) {
       };
     });
 
-  const personal = personalProjects[locale];
+  // Projetos pessoais: escondidos por enquanto. Para mostrar de novo, troque para true.
+  const SHOW_PERSONAL = false;
+  const personal = SHOW_PERSONAL ? personalProjects[locale] : [];
 
   const articles = content.articles;
 
