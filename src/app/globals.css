@@ -4214,3 +4214,18 @@ html[data-lang-switch="in"] :is(.hm-footer-labels, .hc-back) span {
 @media (prefers-reduced-motion: reduce) {
   html[data-lang-switch] * { animation: none !important; transition: none !important; opacity: 1 !important; }
 }
+
+/* ---- Artigos no template dos cases (PostView) ---- */
+.cst-prose a { text-decoration: underline; text-decoration-color: var(--hm-line); text-underline-offset: 3px; transition: text-decoration-color 0.15s ease-out; }
+.cst-prose a:hover { text-decoration-color: currentColor; }
+.cst-prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em;
+  background: #F1F4F7; border: 1px solid #E3E6EC; border-radius: 4px; padding: 0.1em 0.4em;
+}
+.cst-prose .post-code code { background: none; border: 0; padding: 0; }
+.cst-prose ul li + li { margin-top: 8px; }
+.cst-post .post-source { margin-top: 0; }
+/* um card só em "Mais artigos": mesma largura de um dos dois cards dos cases */
+.cst-post .cst-card { max-width: calc(50% - 8px); }
+.cst-card-thumb--article { background: #F1F4F7; }
+@media (max-width: 760px) { .cst-post .cst-card { max-width: none; } }
