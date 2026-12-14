@@ -107,6 +107,8 @@ function parseCase(src: string, lang: Lang): CaseContent {
 
   return {
     category: data.category ?? data.domain ?? "",
+    company: data.company ?? "",
+    projectType: data.type ?? "",
     year: data.year ?? "",
     client: data.client ?? "",
     title: data.title ?? "",

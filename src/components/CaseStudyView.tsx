@@ -210,9 +210,15 @@ export function CaseStudyView({ slug, locale }: { slug: string; locale: Locale }
         <article className="cst-content">
           <header className="cst-head">
             <p className="cst-tags">
-              <span>{c.category}</span>
-              <span aria-hidden>•</span>
-              <span>{c.year}</span>
+              {/* empresa • tipo • ano; sem empresa e tipo, usa a categoria (domain) */}
+              {(c.company || c.projectType ? [c.company, c.projectType, c.year] : [c.category, c.year])
+                .filter(Boolean)
+                .map((tag, i) => (
+                  <Fragment key={i}>
+                    {i > 0 && <span aria-hidden>•</span>}
+                    <span>{tag}</span>
+                  </Fragment>
+                ))}
             </p>
             <div className="cst-head-text">
               <h1 className="cst-title">{c.title}</h1>

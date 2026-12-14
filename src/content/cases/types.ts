@@ -72,6 +72,9 @@ export interface CaseSection {
 export interface CaseContent {
   /** Linha de tags acima do título: categoria • ano */
   category: string;
+  /** Empresa e tipo de projeto (tags do topo do case) */
+  company?: string;
+  projectType?: string;
   year: string;
   client: string;
   title: string;
