@@ -72,6 +72,17 @@ export function LangToggle({ locale, variant }: { locale: Locale; variant?: "pla
           </button>
         </Fragment>
       ))}
+      {variant === "plain" && (
+        // celular: mostra só o idioma atual; tocar troca para o outro
+        <button
+          type="button"
+          className="lang-current"
+          onClick={() => switchTo(locale === "en" ? "pt" : "en")}
+          aria-label={locale === "en" ? "Mudar para português" : "Switch to English"}
+        >
+          {locale.toUpperCase()}
+        </button>
+      )}
     </div>
   );
 }
