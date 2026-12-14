@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { SiteFooter } from "@/components/SiteFooter";
-import { Contact, MediumIcon } from "@/components/ContentBlocks";
+import { MediumIcon } from "@/components/ContentBlocks";
 import { ARTICLE_SLUGS, getArticle, home } from "@/content";
 import type { ArticleBlock } from "@/content/articles";
 import { dict, type Locale, localizedPath } from "@/lib/i18n";
@@ -206,8 +206,6 @@ export function PostView({ slug, locale }: { slug: string; locale: Locale }) {
             </div>
           </section>
         )}
-
-        <Contact title={a.contactTitle} items={a.contact} />
       </main>
       <SiteFooter locale={locale} />
     </div>
