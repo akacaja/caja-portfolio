@@ -37,7 +37,7 @@ const dmSerif = DM_Serif_Text({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: `${SITE.name} — ${SITE.role}`, template: `%s — ${SITE.name}` },
-  description: "Carolina Cajazeira (Cajá) — Senior Product Designer with 9 years in SaaS B2B and fintech.",
+  description: "Carolina Cajazeira (Cajá) — Product Designer with 9 years in SaaS B2B and fintech.",
   openGraph: {
     type: "website",
     siteName: SITE.name,

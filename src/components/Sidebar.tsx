@@ -43,7 +43,7 @@ export function Sidebar({ locale }: { locale: Locale }) {
 
         <div className="sidebar-info">
           <p className="sidebar-name">Carolina Cajazeira</p>
-          <p className="sidebar-role">Senior Product Designer</p>
+          <p className="sidebar-role">Product Designer</p>
         </div>
 
         <nav className="sidebar-nav" aria-label="Primary">

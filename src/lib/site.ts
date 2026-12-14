@@ -3,7 +3,7 @@
 export const SITE = {
   name: "Cajá",
   fullName: "Carolina Cajazeira",
-  role: "Senior Product Designer",
+  role: "Product Designer",
   email: "cajadesigner@gmail.com",
   emailAlt: "hi@caja.work",
   domain: "caja.work",
@@ -19,7 +19,7 @@ export const SITE = {
 };
 
 export const EXPERIENCE = [
-  { role: "Senior Product Designer", co: "Wave by Bemobi", period: "2026 — atual / present", tag: "BRAZIL · TELECOM", current: true },
+  { role: "Product Designer", co: "Wave by Bemobi", period: "2026 — atual / present", tag: "BRAZIL · TELECOM", current: true },
   { role: "Freelance Partner Designer", co: "MapBiomas", period: "2024 — atual / present", tag: "BRAZIL · GEO", current: true, side: true },
   { role: "Product Designer", co: "Questrade Financial Group", period: "2022 — 2026", tag: "CANADA · FINTECH" },
   { role: "Product Designer", co: "Vizir Software Studio", period: "2021 — 2022", tag: "BRAZIL · AGENCY" },

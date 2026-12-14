@@ -27,7 +27,7 @@ export const dict = {
       tooltip: "Disponível para novos projetos",
     },
     hero: {
-      meta_left: "Senior Product Designer · Bahia, Brasil",
+      meta_left: "Product Designer · Bahia, Brasil",
       meta_right: "Disponível para novos projetos",
       title_words: ["Desenhando", "ferramentas", "que", "as pessoas", "realmente", "usam."],
       sub: "Nos últimos 9 anos venho desenhando produtos para times de SaaS e fintech — do zero‑a‑um a plataformas maduras que precisam de um segundo fôlego.",
@@ -178,7 +178,7 @@ export const dict = {
       tooltip: "Available for freelance work",
     },
     hero: {
-      meta_left: "Senior Product Designer · Bahia, Brasil",
+      meta_left: "Product Designer · Bahia, Brasil",
       meta_right: "Available for freelance work",
       title_words: ["Designing", "tools", "people", "actually", "want", "to use."],
       sub: "I've spent the last 9 years shaping products for SaaS and fintech teams — from zero‑to‑one bets to mature platforms that need a second wind.",

@@ -86,7 +86,7 @@ export function Header({
           </Link>
           <span className="header-divider" aria-hidden />
           <span className="header-role text-body-2 text-grey">
-            Senior Product Designer 🇧🇷
+            Product Designer 🇧🇷
           </span>
         </div>
 
