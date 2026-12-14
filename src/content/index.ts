@@ -1,0 +1,47 @@
+/* Conteúdo do portfólio (vindo do site publicado em Astro).
+   Enquanto não houver um gestor de conteúdo, os textos vivem nestes arquivos:
+   copy.ts (Home), articles.ts (artigos) e os cases:
+   - next-app/content/cases/<slug>.<idioma>.md: cases escritos em Markdown
+     (fonte principal; basta salvar o arquivo para a página atualizar);
+   - cases/legacy.ts: cases ainda no formato antigo (caseStudies.ts),
+     usados enquanto não houver o .md. */
+import type { Locale } from "@/lib/i18n";
+import { home } from "./copy";
+import { mapbiomas, documents } from "./cases/legacy";
+import { loadCaseMarkdown, markdownSlugs } from "./cases/markdown";
+import type { CaseContent } from "./cases/types";
+import { designSystemsClaude, agentCrew, type ArticleCopy } from "./articles";
+
+export { home };
+export { personalProjects, type PersonalProject } from "./personalProjects";
+export type { ArticleCopy };
+export type { CaseContent, CaseBlock, CaseMedia, CaseSection } from "./cases/types";
+
+const LEGACY_CASES = { mapbiomas, documents };
+const ARTICLES = { "design-systems-claude": designSystemsClaude, "agent-crew": agentCrew };
+
+export const CASE_SLUGS = [...new Set([...markdownSlugs(), ...Object.keys(LEGACY_CASES)])];
+export const ARTICLE_SLUGS = Object.keys(ARTICLES);
+
+export function getCaseStudy(slug: string, locale: Locale): CaseContent | null {
+  const md = loadCaseMarkdown(slug, locale);
+  if (md) {
+    // o .md não traz o cliente: vem do card da Home
+    if (!md.client) md.client = home[locale].projects.find((p) => p.slug === slug)?.client ?? "";
+    return md;
+  }
+  return LEGACY_CASES[slug as keyof typeof LEGACY_CASES]?.[locale] ?? null;
+}
+
+export function getArticle(slug: string, locale: Locale): ArticleCopy | null {
+  return ARTICLES[slug as keyof typeof ARTICLES]?.[locale] ?? null;
+}
+
+/** Cores de fundo das thumbs, como no site publicado */
+export const ACCENT_COLORS = {
+  blue: "#DCF1FF",
+  green: "#D9F0D9",
+  sage: "#DCE2DC",
+} as const;
+
+export const thumbSrc = (thumb: string) => `/assets/thumb-${thumb}.png`;

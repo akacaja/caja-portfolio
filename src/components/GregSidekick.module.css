@@ -1,0 +1,303 @@
+/* =====================================================================
+   Greg — sidekick de IA.
+
+   Escrito a partir de project/assets/styles.css (o handoff do design novo),
+   não do globals.css atual do next-app — que ainda tem a paleta antiga.
+
+   Padrões reaproveitados do design, não inventados:
+     .btn          → pill 999px, 14px/22px, ink/bg, hover translateY(-2px)
+                     + box-shadow 0 4px 12px rgba(0,0,0,.08)
+     .btn.ghost    → transparente com borda --rule-strong; hover INVERTE
+     .drawer       → gaveta à direita, overlay rgba(0,0,0,.3), 0.3s ease
+     .lang-toggle  → micro-label em --font-mono, 12px, letter-spacing .06em
+   ===================================================================== */
+
+/* ---------- launcher: .btn ---------- */
+
+.launcherWrap {
+  position: fixed;
+  right: var(--gutter);
+  bottom: 28px;
+  z-index: 190;
+}
+
+.launcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 22px;
+  border: none;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--font-body);
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  will-change: transform;
+}
+.launcher:hover {
+  background: var(--hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
+}
+.launcher:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--bg);
+  opacity: 0.55;
+}
+
+/* ---------- overlay: .drawer-overlay ---------- */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgb(0 0 0 / 30%);
+  z-index: 200;
+}
+
+/* ---------- painel: .drawer ---------- */
+
+.panel {
+  position: fixed;
+  top: 0; right: 0; bottom: 0;
+  z-index: 201;
+  display: flex;
+  flex-direction: column;
+  width: 92%;
+  max-width: 420px;
+  background: var(--bg);
+  border-left: 1px solid var(--rule);
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex: none;
+  padding: 28px 28px 20px;
+  border-bottom: 1px solid var(--rule);
+}
+.title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--ink);
+  margin: 0;
+}
+/* micro-label no idioma do .lang-toggle */
+.subtitle {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.06em;
+  color: var(--mid);
+}
+.close {
+  background: none;
+  border: none;
+  padding: 4px 6px;
+  margin: -4px -6px 0 0;
+  color: var(--ink);
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+.close:hover { opacity: 0.5; }
+
+/* ---------- conversa ---------- */
+
+.log {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.fromGreg { font-size: var(--fs-body); line-height: 1.6; color: var(--ink); }
+.fromGreg p { margin: 0 0 0.75em; }
+.fromGreg p:last-child { margin-bottom: 0; }
+.fromGreg a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.2s ease;
+}
+.fromGreg a:hover { text-decoration-color: var(--ink); }
+
+.fromUser {
+  align-self: flex-end;
+  max-width: 85%;
+  padding: 12px 16px;
+  background: var(--rule);
+  border-radius: 12px 12px 4px 12px;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* ---------- pensando ---------- */
+
+.thinking { display: flex; align-items: center; gap: 5px; height: 20px; }
+.thinking span {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--rule-strong);
+  animation: pulse 1.3s ease-in-out infinite;
+}
+.thinking span:nth-child(2) { animation-delay: 0.18s; }
+.thinking span:nth-child(3) { animation-delay: 0.36s; }
+@keyframes pulse {
+  0%, 60%, 100% { opacity: 0.4; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .thinking span { animation: none; opacity: 0.6; }
+}
+
+/* ---------- sugestões: .btn.ghost ---------- */
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  padding: 8px 14px;
+  background: transparent;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  will-change: transform;
+}
+/* a inversão é a assinatura do .btn.ghost deste design */
+.chip:hover {
+  background: var(--ink);
+  color: var(--bg);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
+}
+
+/* ---------- avisos ----------
+   note → recuperável, campo segue ligado
+   halt → interrompido, campo desligado e aparece a saída            */
+
+.note {
+  padding: 12px 16px;
+  background: #F7F7F5;
+  border-radius: 12px;
+  color: var(--mid);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+
+.halt {
+  padding: 20px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 12px;
+  font-size: var(--fs-small);
+  line-height: 1.55;
+}
+.haltTitle {
+  display: block;
+  font-size: var(--fs-body);
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.haltBody { display: block; color: var(--mid); margin-bottom: 16px; }
+.exit {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 18px;
+  background: transparent;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+.exit:hover {
+  background: var(--ink);
+  color: var(--bg);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
+}
+
+/* ---------- composer ---------- */
+
+.form {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  flex: none;
+  padding: 20px 28px 12px;
+  border-top: 1px solid var(--rule);
+}
+.input {
+  flex: 1;
+  min-height: 44px;
+  max-height: 128px;
+  padding: 12px 16px;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--ink);
+  resize: none;
+  transition: border-color 0.2s ease;
+}
+.input::placeholder { color: var(--mid); opacity: 0.7; }
+.input:focus { outline: none; border-color: var(--rule-strong); }
+.input:disabled { background: #F7F7F5; opacity: 0.6; cursor: not-allowed; }
+
+.send {
+  width: 44px; height: 44px;
+  flex: none;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--ink);
+  border: none;
+  border-radius: 999px;
+  color: var(--bg);
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+.send:hover:not(:disabled) {
+  background: var(--hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
+}
+.send:disabled { opacity: 0.25; cursor: not-allowed; transform: none; }
+
+.foot {
+  flex: none;
+  padding: 0 28px 24px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.04em;
+  color: var(--mid);
+  opacity: 0.8;
+}
+
+/* ---------- mobile ---------- */
+
+@media (max-width: 640px) {
+  .launcherWrap { right: 20px; bottom: 20px; }
+  .launcher .label { display: none; }
+  .launcher { padding: 14px; }
+  .panel { width: 100%; max-width: none; border-left: none; }
+  .head, .log, .form { padding-left: 20px; padding-right: 20px; }
+  .foot { padding-left: 20px; padding-right: 20px; }
+}
