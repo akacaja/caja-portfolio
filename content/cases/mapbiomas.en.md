@@ -2,7 +2,7 @@
 title: Helping environmental teams monitor their land
 subtitle: I led the design of Meu MapBiomas, which hit the year's goal: 100 organizations on the waitlist in 5 days.
 company: MapBiomas
-type: 0→1 product
+type: New product
 domain: Environmental monitoring
 year: 2026
 role: Product Designer · Design lead
