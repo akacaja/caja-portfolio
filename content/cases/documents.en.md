@@ -1,6 +1,8 @@
 ---
 title: One navigation pattern for self-service tabs
 subtitle: I designed the tab that brought tax slips to Questrade's app in time for tax season, and the pattern other tabs reused.
+company: Questrade
+type: Design pattern
 domain: Fintech
 year: 2025
 role: Product Designer

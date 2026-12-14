@@ -1,6 +1,8 @@
 ---
 title: Ajudando equipes a monitorar seu território
 subtitle: Liderei o design do Meu MapBiomas, que bateu a meta do ano: 100 organizações na lista de espera em 5 dias.
+company: MapBiomas
+type: Produto do zero
 domain: Monitoramento ambiental
 year: 2026
 role: Product Designer · Design lead

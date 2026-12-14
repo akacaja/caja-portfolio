@@ -1,6 +1,8 @@
 ---
 title: From paperwork to self-serve
 subtitle: I redesigned Questrade's dividend reinvestment enrollment to work online, cutting a two-day process to 8 seconds.
+company: Questrade
+type: Self-service flow
 domain: Fintech
 year: 2025
 role: Product Designer · Design lead
