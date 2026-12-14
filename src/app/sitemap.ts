@@ -2,7 +2,6 @@ import type { MetadataRoute } from "next";
 import { ARTICLE_SLUGS, CASE_SLUGS } from "@/content";
 import { SITE } from "@/lib/site";
 
-export const revalidate = 60;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = SITE.url;

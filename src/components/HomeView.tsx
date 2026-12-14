@@ -6,8 +6,6 @@ import { dict, type Locale, localizedPath } from "@/lib/i18n";
 import { ACCENT_COLORS, caseTags, getCaseStudy, home, personalProjects, thumbSrc, thumbVideo } from "@/content";
 import { SiteFooter } from "@/components/SiteFooter";
 
-export const revalidate = 60;
-
 export async function HomeView({ locale }: { locale: Locale }) {
   const t = dict[locale].home;
   const content = home[locale];

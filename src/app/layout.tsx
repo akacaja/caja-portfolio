@@ -46,6 +46,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
   alternates: { canonical: SITE.url, languages: { pt: SITE.url, en: `${SITE.url}/en` } },
   robots: { index: true, follow: true },
+  icons: { icon: "/favicon.svg", apple: "/apple-touch-icon.png" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
