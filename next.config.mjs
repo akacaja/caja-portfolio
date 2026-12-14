@@ -4,7 +4,8 @@
 // pequenas em public/ (veja scripts/redirects.mjs).
 const nextConfig = {
   reactStrictMode: true,
-  output: "export",
+  // só na montagem final: no `next dev` o modo estático quebra as páginas com [slug]
+  output: process.env.NODE_ENV === "production" ? "export" : undefined,
   images: { unoptimized: true },
   // endereços terminando em "/" (pasta/index.html): o GitHub Pages serve sem confusão
   trailingSlash: true,
