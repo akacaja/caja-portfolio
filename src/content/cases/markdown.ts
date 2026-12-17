@@ -38,7 +38,16 @@ export function loadCaseMarkdown(slug: string, lang: Lang): CaseContent | null {
   const file = path.join(CASES_DIR, `${slug}.${lang}.md`);
   if (!fs.existsSync(file)) return null;
   current = { slug, lang };
-  return parseCase(fs.readFileSync(file, "utf8"), lang);
+  return parseCase(localizeCaseLinks(fs.readFileSync(file, "utf8"), lang), lang);
+}
+
+/** Link para outro case no .md, ex. [leia o case](/mapbiomas): vira o endereço
+    da página do case no idioma deste .md (/work/mapbiomas/ ou /pt/work/mapbiomas/) */
+function localizeCaseLinks(src: string, lang: Lang): string {
+  const slugs = new Set(markdownSlugs());
+  return src.replace(/\]\(\/(?:pt\/|en\/)?(?:work\/)?([a-z0-9-]+)\/?\)/g, (m, slug: string) =>
+    slugs.has(slug) ? `](${lang === "pt" ? "/pt" : ""}/work/${slug}/)` : m,
+  );
 }
 
 /* ------------------------------------------------------------------ */
@@ -357,6 +366,12 @@ const ASSET_ALIASES: Record<string, Record<string, string>> = {
   "website-ds": {
     "final-page": "final page",
   },
+  "mapbiomas-ds": {
+    featured: "Modules",
+    exploration: "Concept",
+    "light-dark": "Light and dark",
+    platform: "navigating",
+  },
   drip: {
     "usability-test-EN": "research-results-EN",
     "usability-test-PT": "research-results-PT",
@@ -374,6 +389,7 @@ const ASSET_ALIASES: Record<string, Record<string, string>> = {
 /** Case cuja pasta de mídia tem outro nome (public/assets/v2/<pasta>) */
 export const ASSET_FOLDER: Record<string, string> = {
   "website-ds": "qtdesignsystem",
+  "mapbiomas-ds": "mapbiomas.ds",
 };
 
 function resolveAsset(src: string): string | null {

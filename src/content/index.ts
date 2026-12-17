@@ -24,7 +24,7 @@ const ARTICLES = { "design-systems-claude": designSystemsClaude, "agent-crew": a
 
 export const CASE_SLUGS = [...new Set([...markdownSlugs(), ...Object.keys(LEGACY_CASES)])];
 /** Ordem dos projetos (Home e "Mais projetos" nas páginas de case) */
-export const PROJECT_ORDER = ["drip", "mapbiomas", "documents", "website-ds"];
+export const PROJECT_ORDER = ["drip", "mapbiomas", "documents", "website-ds", "mapbiomas-ds"];
 export const ARTICLE_SLUGS = Object.keys(ARTICLES);
 
 export function getCaseStudy(slug: string, locale: Locale): CaseContent | null {

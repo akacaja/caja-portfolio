@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Header } from "@/components/Header";
 import { WorkWheel, type WheelProject } from "@/components/WorkWheel";
 import { dict, type Locale, localizedPath } from "@/lib/i18n";
-import { ACCENT_COLORS, caseTags, getCaseStudy, home, personalProjects, thumbSrc, thumbVideo } from "@/content";
+import { ACCENT_COLORS, PROJECT_ORDER, caseTags, getCaseStudy, home, personalProjects, thumbSrc, thumbVideo } from "@/content";
 import { SiteFooter } from "@/components/SiteFooter";
 
 export async function HomeView({ locale }: { locale: Locale }) {
@@ -11,7 +11,7 @@ export async function HomeView({ locale }: { locale: Locale }) {
   const content = home[locale];
 
   // Ordem do Figma: Questrade (DRIP) primeiro. Título e resumo vêm da página do case.
-  const ORDER = ["drip", "mapbiomas", "documents", "website-ds"];
+  const ORDER = PROJECT_ORDER;
   const wheel: WheelProject[] = [...content.projects]
     .sort((a, b) => (ORDER.indexOf(a.slug) + 1 || 99) - (ORDER.indexOf(b.slug) + 1 || 99))
     .map((p) => {

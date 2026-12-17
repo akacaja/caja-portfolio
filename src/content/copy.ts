@@ -7,7 +7,7 @@ export interface ProjectCopy {
   year: string;
   title: string;
   description: string;
-  thumb: 'mapbiomas' | 'drip' | 'documents' | 'website-ds';
+  thumb: 'mapbiomas' | 'drip' | 'documents' | 'website-ds' | 'mapbiomas-ds';
   accent: 'blue' | 'green' | 'sage';
 }
 
@@ -95,6 +95,17 @@ export const home: Record<Lang, HomeCopy> = {
         thumb: 'website-ds',
         accent: 'sage',
       },
+      {
+        slug: 'mapbiomas-ds',
+        client: 'MapBiomas',
+        category: 'Environmental Monitoring',
+        year: '2025',
+        title: 'A white-label design system for MapBiomas',
+        description:
+          'I created MapBiomas’ design system from scratch, the base that let Meu MapBiomas ship in 3 months.',
+        thumb: 'mapbiomas-ds',
+        accent: 'blue',
+      },
     ],
     articlesTitle: 'Articles',
     articles: [
@@ -172,6 +183,17 @@ export const home: Record<Lang, HomeCopy> = {
           'Ajudei a criar os tokens, componentes e 17 templates que o marketing da Questrade usou em mais de 20 páginas.',
         thumb: 'website-ds',
         accent: 'sage',
+      },
+      {
+        slug: 'mapbiomas-ds',
+        client: 'MapBiomas',
+        category: 'Monitoramento Ambiental',
+        year: '2025',
+        title: 'Um design system white-label para o MapBiomas',
+        description:
+          'Criei do zero o design system do MapBiomas, a base que permitiu lançar o Meu MapBiomas em 3 meses.',
+        thumb: 'mapbiomas-ds',
+        accent: 'blue',
       },
     ],
     articlesTitle: 'Artigos',
