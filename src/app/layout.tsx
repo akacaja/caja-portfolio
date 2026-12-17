@@ -1,37 +1,40 @@
 import type { Metadata } from "next";
-import { DM_Sans, Inter, DM_Mono, DM_Serif_Text } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { SITE } from "@/lib/site";
 import { LightboxProvider } from "@/components/Lightbox";
 import { PageTransition } from "@/components/PageTransition";
 import { ScrollReveal } from "@/components/ScrollReveal";
 
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+/* Fontes guardadas no projeto (src/app/fonts), subconjunto latino do Google Fonts.
+   Antes vinham do Google a cada montagem, e a publicação falhava quando ele não respondia. */
+const dmSans = localFont({
+  src: "./fonts/DMSans-latin-var.woff2", // fonte variável: cobre os pesos 400 a 600
+  weight: "400 600",
   variable: "--font-dm-sans",
   display: "swap",
 });
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400"],
+const inter = localFont({
+  src: "./fonts/Inter-latin-400.woff2",
+  weight: "400",
   variable: "--font-inter",
   display: "swap",
 });
 
-const dmMono = DM_Mono({
-  subsets: ["latin"],
-  weight: ["500"],
+const dmMono = localFont({
+  src: "./fonts/DMMono-latin-500.woff2",
+  weight: "500",
   variable: "--font-dm-mono",
   display: "swap",
 });
 
-const dmSerif = DM_Serif_Text({
-  subsets: ["latin"],
-  weight: ["400"],
+const dmSerif = localFont({
+  src: "./fonts/DMSerifText-latin-400.woff2",
+  weight: "400",
   variable: "--font-dm-serif",
   display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
 export const metadata: Metadata = {

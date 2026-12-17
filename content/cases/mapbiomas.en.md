@@ -28,14 +28,14 @@ The goal for the year was 100 organizations on the waitlist. I designed against 
 
 ## 02 · The problem, reframed
 
-The obvious read was speed: answer each request faster.
+The specialists were overloaded with requests, and most of them were variations of the same questions. Each organization wanted the same kind of analysis, cut to its own territory, indicators and time period. Every cut depended on a specialist working through MapBiomas’ 7 petabytes of data.
 
-But the specialists told us the same kinds of questions kept coming back.
+Answering faster would shorten the queue, but every analysis would still go through a specialist. The queue also showed a pent-up demand: organizations wanted to run their own analyses, and to follow their territory over time and report on it regularly, without opening a new request each time.
+
+So we reframed the problem around autonomy: putting the analysis in the hands of the people who use it to make decisions, which could also scale MapBiomas’ impact.
 
 ![The old flow: requests arrived by email, were logged in a spreadsheet and waited for a specialist to clip the territory and build the analysis; similar questions started the cycle again](/assets/mapbiomas/old-flow-EN.svg)
 *How a custom analysis worked before Meu MapBiomas*
-
-Organizations needed to follow their territory over time and report on it regularly, without opening a new request each time.
 
 ## 03 · Research and discovery
 

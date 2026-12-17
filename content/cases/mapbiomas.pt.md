@@ -28,14 +28,14 @@ A meta do ano era ter 100 organizações na lista de espera. Desenhei com base e
 
 ## 02 · O problema, reformulado
 
-A leitura óbvia era velocidade: responder cada pedido mais rápido.
+Os especialistas estavam sobrecarregados de pedidos, e a maioria era variação das mesmas perguntas. Cada organização queria o mesmo tipo de análise, recortada para o seu território, seus indicadores e seu período. Cada recorte dependia de um especialista trabalhando sobre os 7 petabytes de dados do MapBiomas.
 
-Mas os especialistas nos contaram que os mesmos tipos de pergunta voltavam sempre.
+Responder mais rápido encurtaria a fila, mas toda análise continuaria passando por um especialista. A fila também mostrou uma demanda reprimida: organizações que queriam gerar as próprias análises, acompanhar o território ao longo do tempo e reportar sobre ele com regularidade, sem abrir um novo pedido a cada vez.
+
+Então reformulamos o problema em torno da autonomia: colocar a análise na mão de quem a usa para tomar decisões, o que também podia escalar o impacto do MapBiomas.
 
 ![O fluxo antigo: pedidos chegavam por e-mail, eram registrados numa planilha e esperavam um especialista recortar o território e montar a análise; perguntas parecidas recomeçavam o ciclo](/assets/mapbiomas/old-flow-PT.svg)
 *Como funcionava uma análise sob demanda antes do Meu MapBiomas*
-
-As organizações precisavam acompanhar o território ao longo do tempo e reportar sobre ele com regularidade, sem abrir um novo pedido a cada vez.
 
 ## 03 · Pesquisa e descoberta
 
