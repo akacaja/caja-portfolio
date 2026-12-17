@@ -2,7 +2,7 @@
 title: Um design system white-label para o MapBiomas
 subtitle: Criei do zero o design system do MapBiomas, a base que permitiu lançar o Meu MapBiomas em 3 meses.
 company: MapBiomas
-type: Design system
+type: Design system white-label
 domain: Monitoramento ambiental
 year: 2025
 role: Product Designer

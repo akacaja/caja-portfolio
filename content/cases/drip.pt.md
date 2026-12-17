@@ -2,7 +2,7 @@
 title: Do formulário manual ao autoatendimento
 subtitle: Redesenhei a inscrição no reinvestimento de dividendos da Questrade para funcionar online: de dois dias para 8 segundos.
 company: Questrade
-type: Fluxo de autoatendimento
+type: Automação de processo
 domain: Fintech
 year: 2025
 role: Product Designer · Design lead

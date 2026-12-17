@@ -2,7 +2,7 @@
 title: Um design system de transição para o novo site
 subtitle: Ajudei a criar os tokens, componentes e 17 templates que o marketing da Questrade usou em mais de 20 páginas.
 company: Questrade
-type: Design system
+type: Design system de transição
 domain: Fintech
 year: 2025
 role: Product Designer

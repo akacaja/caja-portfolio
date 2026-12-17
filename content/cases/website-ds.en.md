@@ -2,7 +2,7 @@
 title: An interim design system for a new website
 subtitle: I helped build the tokens, components and 17 templates Questrade’s marketing used for more than 20 pages.
 company: Questrade
-type: Design system
+type: Interim design system
 domain: Fintech
 year: 2025
 role: Product Designer

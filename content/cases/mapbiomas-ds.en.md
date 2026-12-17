@@ -2,7 +2,7 @@
 title: A white-label design system for MapBiomas
 subtitle: I created MapBiomas’ design system from scratch, the base that let Meu MapBiomas ship in 3 months.
 company: MapBiomas
-type: Design system
+type: White-label design system
 domain: Environmental monitoring
 year: 2025
 role: Product Designer

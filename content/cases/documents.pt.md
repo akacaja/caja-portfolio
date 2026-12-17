@@ -2,7 +2,7 @@
 title: Um só padrão para as abas de autoatendimento
 subtitle: Desenhei a aba que levou os informes fiscais ao app da Questrade antes da temporada de impostos, e virou padrão.
 company: Questrade
-type: Padrão de design
+type: Padrão de navegação
 domain: Fintech
 year: 2025
 role: Product Designer
