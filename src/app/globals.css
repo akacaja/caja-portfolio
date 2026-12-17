@@ -4527,3 +4527,195 @@ html[data-snake-open] .site-header--case {
 @media (prefers-reduced-motion: reduce) {
   .cst-more-btn { transition: none; }
 }
+
+/* ================= Sobre mim (/about) ================= */
+.ab .cst-content { display: flex; flex-direction: column; }
+.ab-section { display: flex; flex-direction: column; gap: 32px; padding: 56px 0; border-top: 1px solid #F3F3F3; }
+
+/* 1. Intro: foto + texto */
+.ab-intro { display: grid; grid-template-columns: 280px 1fr; gap: 56px; align-items: start; padding: 40px 0 64px; }
+.ab-photo { width: 280px; aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden; background: var(--hm-thumb); }
+.ab-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ab-photo-ph { display: block; width: 100%; height: 100%; background: linear-gradient(135deg, var(--hm-thumb), #E1E7EC); }
+.ab-intro-text { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.ab-badge {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 12px; border-radius: 999px;
+  background: #E5F7EC; color: #17703A; font-size: 14px; font-weight: 500; line-height: 1.3;
+}
+.ab-badge-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-available); }
+.ab-title { margin-top: 4px; }
+.ab-lead { font-size: 18px; line-height: 1.6; color: var(--hm-ink); }
+.ab-label { margin-top: 16px; font-size: 14px; font-weight: 600; line-height: 1.3; color: var(--hm-grey); }
+.ab-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 32px; }
+.ab-tool { display: flex; align-items: center; gap: 12px; font-size: 18px; line-height: 1.4; color: var(--hm-ink); }
+.ab-tool-icon { flex: 0 0 28px; width: 28px; height: 28px; object-fit: contain; }
+
+/* 2. Experiência: régua de tracinhos + painel */
+.ab-tl-ui { display: none; }
+.ab-tl[data-js] .ab-tl-ui { display: grid; grid-template-columns: 220px 1fr; gap: 56px; align-items: start; }
+.ab-tl[data-js] .ab-tl-list { display: none; }
+.ab-tl-ruler-wrap { display: flex; flex-direction: column; gap: 20px; width: 220px; }
+.ab-tl-edge { font-size: 14px; line-height: 1; color: var(--hm-grey); }
+/* a área de toque vai um pouco além do primeiro e do último tracinho */
+.ab-tl-ruler { position: relative; width: 220px; cursor: ns-resize; outline: none; touch-action: none; margin: 4px 0; }
+.ab-tl-ruler::before { content: ""; position: absolute; inset: -16px 0; }
+.ab-tl-ruler:focus-visible { outline: 2px solid var(--hm-ink); outline-offset: 8px; border-radius: 4px; }
+/* um tracinho por experiência; o comprimento é o tempo na empresa */
+.ab-tick {
+  position: absolute; left: 0; height: 2px; margin-top: -1px; border-radius: 2px;
+  background: var(--hm-line); transform-origin: left center;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.6s ease-out;
+}
+.ab-tick.is-on { background: var(--hm-ink); height: 3px; margin-top: -1.5px; }
+
+/* painel como o seletor de data do iPhone: a selecionada em foco e a seguinte abaixo, esmaecida */
+.ab-tl-picker {
+  position: relative; height: 420px; overflow: hidden; max-width: 560px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+}
+.ab-tl-col { display: flex; flex-direction: column; gap: 36px; transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1); }
+.ab-tl-entry {
+  display: flex; flex-direction: column; gap: 12px; transform-origin: left top;
+  transition: opacity 0.9s cubic-bezier(0.33, 1, 0.68, 1), transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ab-tl-entry.is-next { opacity: 0.32; transform: perspective(600px) rotateX(18deg) scale(0.94); }
+.ab-tl-entry.is-past, .ab-tl-entry.is-far { opacity: 0; transform: scale(0.94); }
+.ab-tl-period { font-family: var(--font-serif); font-size: 40px; line-height: 1.15; letter-spacing: -0.02em; color: var(--hm-ink); }
+.ab-tl-who { font-size: 18px; line-height: 1.4; color: var(--hm-ink); }
+.ab-tl-who strong { font-weight: 600; }
+.ab-tl-who span { color: var(--hm-grey); }
+.ab-tl-desc { font-size: 18px; line-height: 1.6; color: var(--hm-ink); }
+.ab-tl-list { list-style: none; display: flex; flex-direction: column; gap: 28px; }
+.ab-tl-item { display: flex; flex-direction: column; gap: 4px; }
+.ab-tl-item-period { font-size: 14px; color: var(--hm-grey); }
+.ab-tl-item .ab-tl-desc { margin-top: 4px; font-size: 16px; }
+
+.ab-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 56px; margin-top: 24px; }
+.ab-cols .ab-label { margin: 0 0 12px; }
+.ab-facts { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.ab-facts li { display: flex; flex-direction: column; gap: 2px; font-size: 16px; line-height: 1.5; }
+.ab-facts strong { font-weight: 600; color: var(--hm-ink); }
+.ab-facts span { color: var(--hm-grey); }
+
+/* 3. Além do trabalho */
+.ab-beyond { font-family: var(--font-serif); font-size: 28px; line-height: 1.4; letter-spacing: -0.01em; color: var(--hm-ink); max-width: 880px; }
+
+/* 4. Mural: canvas sem fim com profundidade de campo (ref. "Endless Canvas") */
+/* sem título: só a dica, logo acima do mural */
+.ab-section--mural { gap: 40px; }
+/* o mural sai das margens laterais da página e ocupa toda a largura da tela */
+.ab { overflow-x: clip; }
+.ab .ab-mural { width: 100vw; margin-left: calc(50% - 50vw); border-radius: 0; }
+.ab .ab-mural:focus-visible { outline-offset: -2px; }
+.ab-mural {
+  position: relative; height: 560px; border-radius: 16px; overflow: hidden;
+  background: var(--hm-bg); touch-action: none; cursor: grab; user-select: none; outline: none;
+  -webkit-user-select: none;
+}
+.ab-mural:active { cursor: grabbing; }
+.ab-mural:focus-visible { outline: 2px solid var(--hm-ink); outline-offset: 4px; }
+/* leve inclinação do plano, como na referência */
+.ab-mural-tilt { position: absolute; inset: 0; transform: perspective(1400px) rotateX(9deg) rotateZ(-5deg) scale(1.12); transform-origin: 50% 50%; }
+.ab-mural-plane { position: absolute; left: 0; top: 0; width: 0; height: 0; will-change: transform; }
+.ab-tile {
+  position: absolute; cursor: pointer; border-radius: 3px; overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 6px 18px rgba(0, 0, 0, 0.07);
+  transition: filter 0.25s ease-out, opacity 0.25s ease-out;
+}
+.ab-tile img, .ab-tile span { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.ab-mural-fade { position: absolute; inset: 0; pointer-events: none; border-radius: inherit; box-shadow: inset 0 0 20px 8px var(--hm-bg); }
+
+/* foto em destaque */
+.ab-mural-focus {
+  position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center;
+  padding: 40px; cursor: zoom-out;
+  background: rgba(252, 254, 255, 0.72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  animation: ab-fade-in 0.45s ease-out both;
+}
+.ab-mural-figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 16px; max-width: min(520px, 100%); cursor: default; }
+.ab-mural-figure img, .ab-mural-figure-ph {
+  display: block; max-width: 100%; max-height: 360px; width: auto; height: auto; border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06), 0 18px 48px rgba(0, 0, 0, 0.14);
+}
+.ab-mural-figure-ph { width: 300px; height: 360px; max-width: 100%; }
+.ab-mural-figure figcaption {
+  font-size: 16px; line-height: 1.5; color: var(--hm-ink); text-align: center; max-width: 420px;
+  animation: ab-rise 0.55s 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.ab-mural-close {
+  position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; border-radius: 50%; border: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--hm-thumb); color: var(--hm-ink); cursor: pointer; transition: background-color 0.15s ease-out;
+}
+.ab-mural-close:hover { background: #DFE6EB; }
+.ab-mural-close:focus-visible { outline: 2px solid var(--hm-ink); outline-offset: 2px; }
+@keyframes ab-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ab-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 900px) {
+  .ab-intro { grid-template-columns: 220px 1fr; gap: 40px; }
+  .ab-photo { width: 220px; }
+  .ab-tl[data-js] .ab-tl-ui { gap: 40px; }
+}
+@media (max-width: 640px) {
+  .ab-intro { grid-template-columns: 1fr; gap: 24px; padding: 24px 0 40px; }
+  .ab-photo { width: min(280px, 100%); }
+  .ab-section { padding: 40px 0; gap: 24px; }
+  .ab-tl[data-js] .ab-tl-ui { display: none; }
+  .ab-tl[data-js] .ab-tl-list { display: flex; }
+  .ab-cols { grid-template-columns: 1fr; }
+  .ab-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; }
+  .ab-tool { font-size: 16px; }
+  .ab-beyond { font-size: 22px; }
+  .ab-mural { height: 440px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ab-tick, .ab-tl-col, .ab-tl-entry, .ab-tile { transition: none; }
+  .ab-mural-focus, .ab-mural-figure figcaption { animation: none; }
+}
+
+/* =====================================================================
+   Home: botão "Learn more" que se divide em "About me", "View my CV" e "X"
+   (src/components/LearnMore.tsx)
+   ===================================================================== */
+.lm { position: relative; display: inline-flex; }
+.lm-options { display: flex; align-items: center; gap: 8px; }
+.lm {
+  /* mola amortecida (ζ≈0.78): passa ~2% do ponto e se acomoda rápido, sem cauda longa */
+  --lm-spring: linear(0, 0.0294, 0.1026, 0.2009, 0.3105, 0.4216, 0.5276, 0.6243, 0.7096, 0.7824, 0.843, 0.8921,
+    0.9307, 0.9603, 0.9823, 0.9979, 1.0084, 1.015, 1.0185, 1.0198, 1.0196, 1.0184, 1.0166, 1.0145, 1.0123, 1.0101,
+    1.0081, 1.0063, 1.0048, 1.0035, 1);
+  --lm-in: cubic-bezier(0.55, 0, 0.75, 0.2);
+}
+/* só transform e opacity (compostos na GPU): nada de blur, que redesenha a cada quadro */
+.lm-trigger, .lm-part { will-change: transform, opacity; }
+.lm-trigger {
+  position: absolute; left: 0; top: 0; z-index: 1;
+  transition: transform 0.62s var(--lm-spring) 0.12s, opacity 0.24s ease-out 0.12s, visibility 0s,
+    background-color 0.15s ease-out, border-color 0.15s ease-out;
+}
+.lm.is-open .lm-trigger {
+  opacity: 0; transform: scale(0.92); visibility: hidden; pointer-events: none;
+  transition: transform 0.24s var(--lm-in), opacity 0.16s ease-out, visibility 0s linear 0.24s;
+}
+/* as peças saem do centro da pílula original (--lm-from e a ordem --lm-i/--lm-j vêm do componente) */
+.lm-part {
+  opacity: 0; visibility: hidden;
+  transform: translateX(var(--lm-from, 0px)) scale(0.84);
+  transition: transform 0.26s var(--lm-in) calc(var(--lm-j, 0) * 30ms),
+    opacity 0.18s ease-in calc(var(--lm-j, 0) * 30ms + 0.06s),
+    visibility 0s linear 0.34s, background-color 0.15s ease-out, border-color 0.15s ease-out;
+}
+.lm.is-open .lm-part {
+  opacity: 1; visibility: visible; transform: none;
+  transition: transform 0.62s var(--lm-spring) calc(var(--lm-i, 0) * 40ms),
+    opacity 0.22s ease-out calc(var(--lm-i, 0) * 40ms),
+    visibility 0s, background-color 0.15s ease-out, border-color 0.15s ease-out;
+}
+.lm-close { width: 50px; height: 50px; padding: 0; justify-content: center; color: var(--hm-grey); }
+.lm-close:hover { color: var(--hm-ink); }
+@media (prefers-reduced-motion: reduce) {
+  .lm-part, .lm.is-open .lm-part, .lm-trigger, .lm.is-open .lm-trigger { transform: none; }
+}

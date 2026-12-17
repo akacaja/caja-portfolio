@@ -1,124 +1,121 @@
-/* About page view — used at /about and /en/about */
+import type { Metadata } from "next";
 import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
-import { VennDiagram } from "@/components/VennDiagram";
-import { XpTimeline } from "@/components/XpTimeline";
-import { dict, type Locale } from "@/lib/i18n";
-import { EXPERIENCE, HOBBIES_PT, HOBBIES_EN, PRINCIPLES_PT, PRINCIPLES_EN, SITE } from "@/lib/site";
+import { SiteFooter } from "@/components/SiteFooter";
+import { AboutTimeline } from "@/components/AboutTimeline";
+import { AboutMural } from "@/components/AboutMural";
+import { ABOUT_PHOTO, OPEN_TO_WORK, about } from "@/content/about";
+import { loadMural } from "@/content/mural";
+import { dict, type Locale, localizedPath } from "@/lib/i18n";
+import { SITE } from "@/lib/site";
 
-export function AboutView({ locale }: { locale: Locale }) {
-  const t = dict[locale].about;
-  const hobbies = locale === "pt" ? HOBBIES_PT : HOBBIES_EN;
-  const principles = locale === "pt" ? PRINCIPLES_PT : PRINCIPLES_EN;
+/* Página "Sobre mim" (/about e /pt/about). Conteúdo em src/content/about.ts.
+   Mesma coluna de 1040px dos cases, com o Header e o rodapé do site. */
 
-  return (
-    <>
-      <Header locale={locale} />
-      <main id="main">
-        {/* SECTION 1 — Hero with photo */}
-        <section className="about-hero">
-          <div className="about-hero-photo" aria-hidden>
-            <span className="about-hero-photo-icon" aria-hidden>👤</span>
-          </div>
-          <div className="about-hero-text">
-            <span className="about-hero-label">
-              <span className="sec-num-tag">#01</span>
-              <span>{t.hero.label}</span>
-            </span>
-            <h1 className="about-hero-title">{t.hero.title}</h1>
-            <p className="about-hero-p">{t.hero.p1}</p>
-            <p className="about-hero-p">{t.hero.p2}</p>
-            <div className="about-hero-cv">
-              <a href="/cv.pdf" download className="about-cv-btn">
-                <span>{t.cv}</span>
-                <span className="arr" aria-hidden>↓</span>
-              </a>
-              <span className="about-cv-caption">{t.cvNote}</span>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 2 — Experience timeline */}
-        <section className="about-xp">
-          <header className="sec-head reveal">
-            <div className="sec-label-group">
-              <span className="sec-num-tag">#02</span>
-              <span className="sec-label mono">{t.sec2}</span>
-            </div>
-            <span className="sec-rule" />
-          </header>
-          <XpTimeline items={EXPERIENCE} sideLabel={t.sideProject} />
-        </section>
-
-        {/* SECTION 3 — Venn diagram + principles */}
-        <section className="about-work">
-          <header className="sec-head reveal">
-            <div className="sec-label-group">
-              <span className="sec-num-tag">#03</span>
-              <span className="sec-label mono">{t.sec3}</span>
-            </div>
-            <span className="sec-rule" />
-          </header>
-          <div className="work-inner">
-            <div className="venn-diagram">
-              <VennDiagram locale={locale} />
-            </div>
-            <div className="work-principles">
-              <ol className="principles-list">
-                {principles.map((p) => (
-                  <li key={p.num} className="principle-item">
-                    <span className="principle-num">{p.num}</span>
-                    <div className="principle-body">
-                      <h3 className="principle-title">{p.title}</h3>
-                      <p className="principle-desc">{p.body}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 4 — Hobbies */}
-        <section className="about-hobbies">
-          <header className="sec-head reveal">
-            <div className="sec-label-group">
-              <span className="sec-num-tag">#04</span>
-              <span className="sec-label mono">{t.sec4}</span>
-            </div>
-            <span className="sec-rule" />
-          </header>
-          <div className="hobby-grid">
-            {hobbies.map((h) => (
-              <article key={h.name} className="hobby-card">
-                <div className="hobby-card-thumb">
-                  {h.img
-                    ? /* eslint-disable-next-line @next/next/no-img-element */
-                      <img src={h.img} alt={h.name} />
-                    : <span aria-hidden>{h.icon}</span>
-                  }
-                </div>
-                <div className="hobby-card-body">
-                  <span className="hobby-card-title">{h.name}</span>
-                  {h.body && <span className="hobby-card-desc">{h.body}</span>}
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-      </main>
-      <Footer locale={locale} />
-    </>
-  );
+export function aboutMetadata(locale: Locale): Metadata {
+  const t = about[locale];
+  return {
+    title: t.metaTitle,
+    description: t.metaDescription,
+    alternates: {
+      canonical: `${SITE.url}${localizedPath(locale, "/about")}`,
+      languages: { en: "/about", pt: "/pt/about" },
+    },
+    openGraph: { title: t.metaTitle, description: t.metaDescription },
+  };
 }
 
-export function aboutMetadata(locale: Locale) {
-  const title = locale === "pt" ? "Sobre" : "About";
-  return {
-    title,
-    alternates: {
-      canonical: `${SITE.url}${locale === "en" ? "/en" : ""}/about`,
-      languages: { pt: `${SITE.url}/about`, en: `${SITE.url}/en/about` },
-    },
-  };
+export function AboutView({ locale }: { locale: Locale }) {
+  const t = about[locale];
+  const back = dict[locale].case.backShort;
+
+  return (
+    <div className="hm">
+      <Header locale={locale} variant="case" backHref={localizedPath(locale, "/")} backLabel={back} />
+      <main id="main" className="cst ab">
+        <div className="cst-content">
+          {/* 1. Intro */}
+          <section className="ab-intro">
+            <div className="ab-photo">
+              {ABOUT_PHOTO ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={ABOUT_PHOTO} alt={t.photoAlt} />
+              ) : (
+                // PENDÊNCIA: foto (ABOUT_PHOTO em src/content/about.ts)
+                <span className="ab-photo-ph" aria-hidden />
+              )}
+            </div>
+            <div className="ab-intro-text">
+              {OPEN_TO_WORK && (
+                <p className="ab-badge">
+                  <span className="ab-badge-dot" aria-hidden />
+                  {t.badge}
+                </p>
+              )}
+              <h1 className="cst-title ab-title">{t.title}</h1>
+              <p className="ab-lead">{t.intro}</p>
+            </div>
+          </section>
+
+          {/* 2. Ferramentas do dia a dia */}
+          <section className="ab-section" aria-labelledby="ab-tools">
+            <h2 id="ab-tools" className="cst-section-title">
+              {t.toolsLabel}
+            </h2>
+            <ul className="ab-tools">
+              {t.tools
+                .filter((tool) => tool.icon)
+                .map((tool) => (
+                  <li key={tool.name} className="ab-tool">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img className="ab-tool-icon" src={tool.icon} width={28} height={28} alt="" aria-hidden />
+                    {tool.name}
+                  </li>
+                ))}
+            </ul>
+          </section>
+
+          {/* 3. Experiência */}
+          <section className="ab-section" aria-labelledby="ab-experience">
+            <h2 id="ab-experience" className="cst-section-title">
+              {t.experienceTitle}
+            </h2>
+            <AboutTimeline experience={t.experience} top={t.rulerTop} bottom={t.rulerBottom} label={t.rulerLabel} lang={locale} />
+
+            <div className="ab-cols">
+              <div>
+                <h3 className="ab-label">{t.educationTitle}</h3>
+                <ul className="ab-facts">
+                  {t.education.map((e) => (
+                    <li key={e.title}>
+                      <strong>{e.title}</strong>
+                      <span>{e.detail}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3 className="ab-label">{t.languagesTitle}</h3>
+                <ul className="ab-facts">
+                  {t.languages.map((l) => (
+                    <li key={l.name}>
+                      <strong>{l.name}</strong>
+                      <span>{l.level}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          {/* 4. Além do trabalho, com o mural de fotos logo abaixo
+                 (fotos de public/assets/v2/mural, descrições em content/mural.md) */}
+          <section className="ab-section ab-section--mural" aria-label={t.muralTitle}>
+            <p className="ab-beyond">{t.beyond}</p>
+            <AboutMural photos={loadMural()} label={t.muralLabel} placeholder={t.photoPlaceholder} closeLabel={t.muralClose} lang={locale} />
+          </section>
+        </div>
+      </main>
+      <SiteFooter locale={locale} />
+    </div>
+  );
 }

@@ -16,7 +16,7 @@ const map = {
   "/en": "/",
   // páginas escondidas por enquanto: levam para a Home
   ...Object.fromEntries(
-    ["/about", "/contact", "/lab", "/writing", "/projetos", "/projects", "/greg-preview"].flatMap((p) => [
+    ["/contact", "/lab", "/writing", "/projetos", "/projects", "/greg-preview"].flatMap((p) => [
       [p, "/"],
       [`/pt${p}`, "/pt"],
     ]),

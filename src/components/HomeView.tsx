@@ -5,6 +5,7 @@ import { WorkWheel, type WheelProject } from "@/components/WorkWheel";
 import { dict, type Locale, localizedPath } from "@/lib/i18n";
 import { ACCENT_COLORS, PROJECT_ORDER, caseTags, getCaseStudy, home, personalProjects, thumbSrc, thumbVideo } from "@/content";
 import { SiteFooter } from "@/components/SiteFooter";
+import { LearnMore } from "@/components/LearnMore";
 
 export async function HomeView({ locale }: { locale: Locale }) {
   const t = dict[locale].home;
@@ -52,7 +53,14 @@ export async function HomeView({ locale }: { locale: Locale }) {
               <h1 className="hm-hi">{t.hi}</h1>
               <p className="hm-paragraph">{t.intro}</p>
             </div>
-            {/* "Sobre mim" volta quando a página nova de About existir */}
+            <LearnMore
+              label={t.learn_more}
+              aboutLabel={t.cta_about}
+              aboutHref={localizedPath(locale, "/about")}
+              cvLabel={t.cta_cv}
+              cvHref="/cv/cv-carolina-cajazeira-generalista-2026-12-17.pdf"
+              closeLabel={t.close}
+            />
           </div>
         </section>
 
