@@ -11,7 +11,7 @@ export async function HomeView({ locale }: { locale: Locale }) {
   const content = home[locale];
 
   // Ordem do Figma: Questrade (DRIP) primeiro. Título e resumo vêm da página do case.
-  const ORDER = ["drip", "mapbiomas", "documents"];
+  const ORDER = ["drip", "mapbiomas", "documents", "website-ds"];
   const wheel: WheelProject[] = [...content.projects]
     .sort((a, b) => (ORDER.indexOf(a.slug) + 1 || 99) - (ORDER.indexOf(b.slug) + 1 || 99))
     .map((p) => {

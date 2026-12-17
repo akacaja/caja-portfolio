@@ -223,6 +223,37 @@ function parseBlocks(src: string): CaseBlock[] {
     }
     lastMediaAdjacent = false;
 
+    // <div class="compare" data-left-label="…" data-right-label="…"><img …><img …></div>:
+    // duas imagens sobrepostas com um divisor para arrastar (antes e depois)
+    if (/^<div[^>]*class="compare"/i.test(trimmed)) {
+      flushText();
+      let tag = trimmed;
+      while (!/<\/div>/i.test(tag) && i + 1 < lines.length) tag += " " + lines[++i].trim();
+      const attr = (name: string, s: string) => s.match(new RegExp(`${name}="([^"]*)"`, "i"))?.[1] ?? "";
+      const open = tag.match(/^<div[^>]*>/i)?.[0] ?? "";
+      const imgs = [...tag.matchAll(/<img[^>]*>/gi)].map((t) => media(attr("src", t[0]), attr("alt", t[0])));
+      let caption: string | undefined;
+      const capAt = lines[i + 1]?.trim() ? i + 1 : i + 2;
+      const cap = (lines[capAt]?.trim() ?? "").match(CAPTION_RE);
+      if (cap) {
+        caption = (cap[1] ?? cap[2]).trim();
+        i = capAt;
+      }
+      if (sub) flushSub();
+      if (imgs.length >= 2) {
+        blocks.push({
+          type: "compare",
+          left: imgs[0],
+          right: imgs[1],
+          leftLabel: attr("data-left-label", open),
+          rightLabel: attr("data-right-label", open),
+          caption,
+        });
+      }
+      i++;
+      continue;
+    }
+
     // > citação: destaque. Também aceita "> takeaway: Rótulo | Frase" e "> metrics:"
     if (trimmed.startsWith(">")) {
       // parágrafos da citação (uma linha só com ">" separa parágrafos)
@@ -292,6 +323,7 @@ function parseBlocks(src: string): CaseBlock[] {
 }
 
 const isSpecial = (l: string) =>
+  /^<div[^>]*class="compare"/i.test(l) ||
   l.startsWith("### ") || l.startsWith(">") || l.startsWith("|") || /^<video[\s>]/i.test(l) || IMAGE_RE.test(l);
 
 /* ------------------------------------------------------------------ */
@@ -303,6 +335,7 @@ const publicFile = (src: string) => path.join(PUBLIC_DIR, src.replace(/^\//, "")
 /** Pastas onde os assets do case podem estar, em ordem de preferência */
 const assetDirs = () => [
   `/assets/v2/${current.slug}.${current.lang}`,
+  ...(ASSET_FOLDER[current.slug] ? [`/assets/v2/${ASSET_FOLDER[current.slug]}`] : []),
   `/assets/${current.slug}.${current.lang}`,
   // arquivo que só existe na pasta do outro idioma serve para os dois
   `/assets/v2/${current.slug}.${current.lang === "en" ? "pt" : "en"}`,
@@ -321,6 +354,9 @@ const assetDirs = () => [
  * Assim um .md novo pode continuar usando o nome antigo sem quebrar a imagem.
  */
 const ASSET_ALIASES: Record<string, Record<string, string>> = {
+  "website-ds": {
+    "final-page": "final page",
+  },
   drip: {
     "usability-test-EN": "research-results-EN",
     "usability-test-PT": "research-results-PT",
@@ -335,12 +371,17 @@ const ASSET_ALIASES: Record<string, Record<string, string>> = {
   },
 };
 
+/** Case cuja pasta de mídia tem outro nome (public/assets/v2/<pasta>) */
+const ASSET_FOLDER: Record<string, string> = {
+  "website-ds": "qtdesignsystem",
+};
+
 function resolveAsset(src: string): string | null {
   const exact = publicFile(src);
   if (exact.startsWith(PUBLIC_DIR) && fs.existsSync(exact) && !/\.mov$/i.test(src)) return src;
   const named = path.basename(src).replace(/\.[^.]+$/, "");
   const base = ASSET_ALIASES[current.slug]?.[named] ?? named;
-  if (!/^[\w.-]+$/.test(base)) return null;
+  if (!/^[\w .-]+$/.test(base)) return null;
   for (const dir of assetDirs()) {
     for (const ext of [...VIDEO_EXT, ...IMAGE_EXT]) {
       const candidate = `${dir}/${base}.${ext}`;
@@ -372,7 +413,7 @@ function media(rawSrc: string, alt: string, caption?: string): CaseMedia {
     }
     return m;
   }
-  m.src = src;
+  m.src = encodeURI(src); // nomes com espaço ("final page.png")
   // imagem: aparece como foi exportada do Figma (moldura, se houver, vem no arquivo)
   m.bare = true;
   const size = imageSize(file);

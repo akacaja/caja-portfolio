@@ -7,7 +7,7 @@ export interface ProjectCopy {
   year: string;
   title: string;
   description: string;
-  thumb: 'mapbiomas' | 'drip' | 'documents';
+  thumb: 'mapbiomas' | 'drip' | 'documents' | 'website-ds';
   accent: 'blue' | 'green' | 'sage';
 }
 
@@ -84,6 +84,17 @@ export const home: Record<Lang, HomeCopy> = {
         thumb: 'documents',
         accent: 'sage',
       },
+      {
+        slug: 'website-ds',
+        client: 'Questrade',
+        category: 'Fintech',
+        year: '2025',
+        title: 'An interim design system for a new website',
+        description:
+          'I helped build the tokens, components and 17 templates Questrade’s marketing used for more than 20 pages.',
+        thumb: 'website-ds',
+        accent: 'sage',
+      },
     ],
     articlesTitle: 'Articles',
     articles: [
@@ -149,6 +160,17 @@ export const home: Record<Lang, HomeCopy> = {
         description:
           'Projetei o acesso a documentos fiscais no QuestMobile, incluindo upload, busca e consulta de comprovantes. A entrega foi dividida em fases para garantir que o cliente tivesse acesso aos documentos críticos antes da temporada fiscal canadense. O projeto também estabeleceu o padrão de navegação replicável para as demais abas de autoatendimento do app.',
         thumb: 'documents',
+        accent: 'sage',
+      },
+      {
+        slug: 'website-ds',
+        client: 'Questrade',
+        category: 'Fintech',
+        year: '2025',
+        title: 'Um design system de transição para o novo site',
+        description:
+          'Ajudei a criar os tokens, componentes e 17 templates que o marketing da Questrade usou em mais de 20 páginas.',
+        thumb: 'website-ds',
         accent: 'sage',
       },
     ],

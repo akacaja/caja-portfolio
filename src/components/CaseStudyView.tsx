@@ -5,6 +5,7 @@ import { Fragment } from "react";
 import { Header } from "@/components/Header";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ThumbMedia } from "@/components/ThumbMedia";
+import { CaseCompare } from "@/components/CaseCompare";
 import {
   ACCENT_COLORS,
   CASE_SLUGS,
@@ -66,29 +67,41 @@ function Inline({ text }: { text: string }) {
   return <>{parts}</>;
 }
 
-/** Parágrafos separados por linha em branco; linhas "- " viram lista */
+const ORDERED = /^\d+[.)]\s+/;
+
+/** Parágrafos separados por linha em branco; linhas "- " viram lista e
+    "1. " lista numerada. <small>…</small> vira uma nota em texto menor. */
 function RichText({ body }: { body: string }) {
   return (
     <>
       {body.split(/\n\s*\n/).map((chunk, i) => {
         const lines = chunk.split("\n");
-        const text = lines.filter((l) => !l.startsWith("- "));
-        const items = lines.filter((l) => l.startsWith("- ")).map((l) => l.slice(2));
+        const isItem = (l: string) => l.startsWith("- ") || ORDERED.test(l);
+        const text = lines.filter((l) => !isItem(l)).join(" ");
+        const items = lines.filter(isItem).map((l) => l.replace(/^- /, "").replace(ORDERED, ""));
+        const ordered = lines.some((l) => ORDERED.test(l));
+        const small = text.match(/^<small>([\s\S]*)<\/small>$/i);
+        const List = ordered ? "ol" : "ul";
         return (
           <Fragment key={i}>
-            {text.length > 0 && (
-              <p>
-                <Inline text={text.join(" ")} />
-              </p>
-            )}
+            {text.length > 0 &&
+              (small ? (
+                <p className="cst-note">
+                  <Inline text={small[1]} />
+                </p>
+              ) : (
+                <p>
+                  <Inline text={text} />
+                </p>
+              ))}
             {items.length > 0 && (
-              <ul>
+              <List>
                 {items.map((it) => (
                   <li key={it}>
                     <Inline text={it} />
                   </li>
                 ))}
-              </ul>
+              </List>
             )}
           </Fragment>
         );
@@ -175,6 +188,12 @@ function Block({ b }: { b: CaseBlock }) {
           <div className="cst-text">
             <RichText body={b.body} />
           </div>
+        </div>
+      );
+    case "compare":
+      return (
+        <div className="cst-media">
+          <CaseCompare b={b} />
         </div>
       );
     case "metrics":

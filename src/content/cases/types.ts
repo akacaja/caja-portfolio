@@ -61,7 +61,17 @@ export interface MetricsBlock {
   items: { label: string; value: string }[];
 }
 
-export type CaseBlock = TextBlock | MediaBlock | TakeawayBlock | SubsectionBlock | MetricsBlock;
+/** Duas imagens sobrepostas com um divisor para arrastar (ex.: template × página final) */
+export interface CompareBlock {
+  type: "compare";
+  left: CaseMedia;
+  right: CaseMedia;
+  leftLabel?: string;
+  rightLabel?: string;
+  caption?: string;
+}
+
+export type CaseBlock = TextBlock | MediaBlock | TakeawayBlock | SubsectionBlock | MetricsBlock | CompareBlock;
 
 export interface CaseSection {
   /** Sem o número: "Context and stakes" vira "01 · Context and stakes" */
