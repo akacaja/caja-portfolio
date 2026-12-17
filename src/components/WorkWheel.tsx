@@ -496,8 +496,9 @@ export function WorkWheel({
                   >
                     <span className="ww-index-bar" aria-hidden />
                     <span className="ww-index-info">
-                      <span className="ww-index-name">{p.name}</span>
-                      {p.category && <span className="ww-index-cat">{p.category}</span>}
+                      {/* título: categoria do trabalho; subtítulo: empresa */}
+                      <span className="ww-index-name">{p.category || p.name}</span>
+                      {p.category && <span className="ww-index-cat">{p.name}</span>}
                     </span>
                   </button>
                 </li>
