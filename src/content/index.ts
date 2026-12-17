@@ -10,7 +10,7 @@ import path from "node:path";
 import type { Locale } from "@/lib/i18n";
 import { home } from "./copy";
 import { mapbiomas, documents } from "./cases/legacy";
-import { loadCaseMarkdown, markdownSlugs } from "./cases/markdown";
+import { ASSET_FOLDER, loadCaseMarkdown, markdownSlugs } from "./cases/markdown";
 import type { CaseContent } from "./cases/types";
 import { designSystemsClaude, agentCrew, type ArticleCopy } from "./articles";
 
@@ -23,6 +23,8 @@ const LEGACY_CASES = { mapbiomas, documents };
 const ARTICLES = { "design-systems-claude": designSystemsClaude, "agent-crew": agentCrew };
 
 export const CASE_SLUGS = [...new Set([...markdownSlugs(), ...Object.keys(LEGACY_CASES)])];
+/** Ordem dos projetos (Home e "Mais projetos" nas páginas de case) */
+export const PROJECT_ORDER = ["drip", "mapbiomas", "documents", "website-ds"];
 export const ARTICLE_SLUGS = Object.keys(ARTICLES);
 
 export function getCaseStudy(slug: string, locale: Locale): CaseContent | null {
@@ -58,7 +60,9 @@ export const thumbSrc = (thumb: string) => `/assets/thumb-${thumb}.png`;
     A imagem PNG continua como pôster, enquanto o vídeo carrega. */
 export function thumbVideo(thumb: string): { mp4: string; webm?: string } | null {
   const pub = path.join(process.cwd(), "public");
-  for (const dir of [`/assets/v2/${thumb}.pt`, `/assets/v2/${thumb}.en`, `/assets/v2/${thumb}`]) {
+  const dirs = [`/assets/v2/${thumb}.pt`, `/assets/v2/${thumb}.en`, `/assets/v2/${thumb}`];
+  if (ASSET_FOLDER[thumb]) dirs.push(`/assets/v2/${ASSET_FOLDER[thumb]}`); // pasta com outro nome
+  for (const dir of dirs) {
     const mp4 = `${dir}/thumb-${thumb}.mp4`;
     if (!fs.existsSync(path.join(pub, mp4))) continue;
     const webm = mp4.replace(/\.mp4$/, ".webm");

@@ -6,9 +6,11 @@ import { Header } from "@/components/Header";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ThumbMedia } from "@/components/ThumbMedia";
 import { CaseCompare } from "@/components/CaseCompare";
+import { MoreCarousel } from "@/components/MoreCarousel";
 import {
   ACCENT_COLORS,
   CASE_SLUGS,
+  PROJECT_ORDER,
   caseTags,
   getCaseStudy,
   home,
@@ -215,15 +217,19 @@ export function CaseStudyView({ slug, locale }: { slug: string; locale: Locale }
   if (!c) notFound();
   const t = dict[locale].case;
 
-  const relatedSlugs = c.related ?? CASE_SLUGS.filter((s) => s !== slug);
+  // todos os outros cases, na ordem da Home, a partir do seguinte a este (dá a volta)
+  const ordered = [...CASE_SLUGS].sort(
+    (a, b) => (PROJECT_ORDER.indexOf(a) + 1 || 99) - (PROJECT_ORDER.indexOf(b) + 1 || 99),
+  );
+  const at = ordered.indexOf(slug);
+  const relatedSlugs = c.related ?? [...ordered.slice(at + 1), ...ordered.slice(0, Math.max(at, 0))];
   const related = relatedSlugs
     .map((s) => {
       const rc = getCaseStudy(s, locale);
       const card = home[locale].projects.find((p) => p.slug === s);
       return rc && card ? { slug: s, tags: caseTags(rc), title: rc.title, desc: rc.subtitle, accent: card.accent, thumb: card.thumb } : null;
     })
-    .filter((r): r is NonNullable<typeof r> => r !== null)
-    .slice(0, 2);
+    .filter((r): r is NonNullable<typeof r> => r !== null);
 
   return (
     <div className="hm">
@@ -271,11 +277,11 @@ export function CaseStudyView({ slug, locale }: { slug: string; locale: Locale }
         </article>
 
         {related.length > 0 && (
-          <section className="cst-more" aria-labelledby="more-projects">
-            <h2 id="more-projects" className="cst-more-title">
-              {t.moreProjects}
-            </h2>
-            <div className="cst-more-list">
+          <MoreCarousel
+            title={t.moreProjects}
+            prevLabel={locale === "pt" ? "Projetos anteriores" : "Previous projects"}
+            nextLabel={locale === "pt" ? "Mais projetos" : "More projects"}
+          >
               {related.map((r) => (
                 <Link key={r.slug} href={localizedPath(locale, `/work/${r.slug}`)} className="hm-card cst-card">
                   <div className="cst-card-thumb" style={{ background: ACCENT_COLORS[r.accent] }}>
@@ -288,8 +294,7 @@ export function CaseStudyView({ slug, locale }: { slug: string; locale: Locale }
                   </div>
                 </Link>
               ))}
-            </div>
-          </section>
+          </MoreCarousel>
         )}
       </main>
       <SiteFooter locale={locale} />

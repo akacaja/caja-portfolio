@@ -4499,3 +4499,31 @@ html[data-snake-open] .site-header--case {
 @media (prefers-reduced-motion: reduce) {
   .cst-cmp-knob { transition: none; }
 }
+
+/* ---------- "Mais projetos": carrossel com setas ---------- */
+.cst-more-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.cst-more-nav { display: flex; gap: 8px; }
+.cst-more-btn {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 0; background: var(--hm-thumb); color: var(--hm-ink);
+  cursor: pointer; transition: background-color 0.15s ease-out, opacity 0.15s ease-out;
+}
+.cst-more-btn:hover:not(:disabled) { background: #DFE6EB; }
+.cst-more-btn:active:not(:disabled) { transform: scale(0.96); }
+.cst-more-btn:focus-visible { outline: 2px solid var(--hm-ink); outline-offset: 2px; }
+.cst-more-btn:disabled { opacity: 0.35; cursor: default; }
+.cst-more-track {
+  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  /* espaço para o anel de foco e o zoom da thumb não serem cortados */
+  padding: 6px; margin: -6px; scroll-padding-inline: 6px;
+}
+.cst-more-track::-webkit-scrollbar { display: none; }
+.cst-more-track > .cst-card { flex: 0 0 calc(50% - 8px); scroll-snap-align: start; }
+@media (max-width: 768px) {
+  .cst .cst-more-list.cst-more-track { flex-direction: row; }
+  .cst-more-track > .cst-card { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cst-more-btn { transition: none; }
+}

@@ -372,7 +372,7 @@ const ASSET_ALIASES: Record<string, Record<string, string>> = {
 };
 
 /** Case cuja pasta de mídia tem outro nome (public/assets/v2/<pasta>) */
-const ASSET_FOLDER: Record<string, string> = {
+export const ASSET_FOLDER: Record<string, string> = {
   "website-ds": "qtdesignsystem",
 };
 
