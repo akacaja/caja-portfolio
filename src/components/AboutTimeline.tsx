@@ -1,20 +1,20 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { AboutExperience } from "@/content/about";
 
 /* Experiência na página "Sobre mim".
    Régua: um tracinho por experiência, do mais recente (topo, "hoje") ao mais antigo
    (base, 2017). O comprimento de cada tracinho é proporcional ao tempo na empresa.
-   Sob o cursor, o tracinho mais próximo fica selecionado (preto) e os vizinhos crescem
-   um pouco, como uma lupa.
+   Arrastando na régua, o tracinho mais próximo fica selecionado (preto) e os vizinhos
+   crescem um pouco, como uma lupa.
    Painel: como o seletor de data do iPhone, a experiência selecionada fica em foco e a
-   seguinte aparece logo abaixo, esmaecida. Até 640px, e sem JavaScript, aparece a lista. */
+   seguinte aparece logo abaixo, esmaecida. Arrastar o painel para cima ou para baixo
+   gira o seletor; ao soltar, ele para na experiência mais próxima. Até 640px, e sem JavaScript, aparece a lista. */
 
 const GAP = 64; // distância entre tracinhos
 const MIN_LEN = 28; // tracinho da experiência mais curta
 const MAX_LEN = 190; // tracinho da mais longa
-const DWELL = 140; // ms que o ponteiro precisa ficar sobre uma experiência para trocar
 const BOOST = 18; // quanto os tracinhos crescem sob o cursor
 const SPREAD = 40; // raio da lupa (px)
 
@@ -65,66 +65,139 @@ export function AboutTimeline({
   const H = (jobs.length - 1) * GAP;
 
   const [js, setJs] = useState(false);
-  const [cursor, setCursor] = useState<number | null>(null); // y do cursor na régua
-  const [kb, setKb] = useState(0); // escolha pelo teclado (0 = mais recente)
+  const [idx, setIdx] = useState(0); // experiência escolhida (0 = mais recente)
+  // durante o arraste: deslocamento da coluna em px (segue o ponteiro, sem transição)
+  const [dragShift, setDragShift] = useState<number | null>(null);
   const ruler = useRef<HTMLDivElement>(null);
-
-  const target = cursor !== null ? Math.min(jobs.length - 1, Math.max(0, Math.round(cursor / GAP))) : kb;
-  // com o mouse, a troca espera o ponteiro parar um instante (DWELL): passar por cima
-  // rápido não faz o painel pular de experiência em experiência
-  const [selected, setSelected] = useState(target);
-  const pointing = cursor !== null;
-  useEffect(() => {
-    if (target === selected) return;
-    if (!pointing) {
-      setSelected(target);
-      return;
-    }
-    const id = window.setTimeout(() => setSelected(target), DWELL);
-    return () => window.clearTimeout(id);
-  }, [target, selected, pointing]);
-  const sel = jobs[selected];
-
-  const onMove = (e: React.PointerEvent) => {
-    const r = ruler.current?.getBoundingClientRect();
-    if (!r) return;
-    setCursor(Math.min(H, Math.max(0, e.clientY - r.top)));
-  };
-  // o mouse sobre o painel também troca de experiência, como na régua: a altura do
-  // ponteiro no painel corresponde à mesma altura na régua (e a régua acompanha)
   const picker = useRef<HTMLDivElement>(null);
-  const onPanelMove = (e: React.PointerEvent) => {
-    if (e.pointerType === "touch") return; // no toque, o painel só rola a página
-    const r = picker.current?.getBoundingClientRect();
-    if (!r) return;
-    const f = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
-    setCursor(f * H);
-  };
-  const onLeave = () => {
-    // ao sair, fica na última experiência apontada (como um seletor que parou ali)
-    if (cursor !== null) setKb(target);
-    setCursor(null);
-  };
-  const onKey = (e: React.KeyboardEvent) => {
-    let next = selected;
-    if (e.key === "ArrowUp") next = Math.max(0, selected - 1);
-    else if (e.key === "ArrowDown") next = Math.min(jobs.length - 1, selected + 1);
-    else if (e.key === "Home") next = 0;
-    else if (e.key === "End") next = jobs.length - 1;
-    else return;
-    e.preventDefault();
-    setCursor(null);
-    setKb(next);
-  };
-
-  // seletor: desloca a coluna para a experiência selecionada ficar no topo do painel
   const col = useRef<HTMLDivElement>(null);
-  const [shift, setShift] = useState(0);
+
+  // posição (offsetTop) de cada experiência na coluna; medida de novo se o tamanho mudar
+  const [offs, setOffs] = useState<number[]>([]);
   useLayoutEffect(() => {
     setJs(true);
-    const item = col.current?.children[selected] as HTMLElement | undefined;
-    if (item) setShift(item.offsetTop);
-  }, [selected]);
+    const el = col.current;
+    if (!el) return;
+    const measure = () => setOffs([...el.children].map((c) => (c as HTMLElement).offsetTop));
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const last = jobs.length - 1;
+  const clampP = (p: number) => Math.min(last, Math.max(0, p));
+  /** deslocamento da coluna numa posição fracionária (ex.: 1.5 = entre a 2ª e a 3ª) */
+  const shiftAt = (p: number) => {
+    if (!offs.length) return 0;
+    const q = clampP(p);
+    const i = Math.min(last - 1, Math.floor(q));
+    if (i < 0) return offs[0] ?? 0;
+    return offs[i] + (offs[i + 1] - offs[i]) * (q - i);
+  };
+  /** o inverso: em que posição fracionária está um deslocamento */
+  const posAt = (sh: number) => {
+    if (offs.length < 2) return 0;
+    if (sh <= offs[0]) return 0;
+    for (let i = 0; i < last; i++) if (sh <= offs[i + 1]) return i + (sh - offs[i]) / (offs[i + 1] - offs[i] || 1);
+    return last;
+  };
+
+  const p = dragShift !== null ? posAt(dragShift) : idx;
+  const selected = Math.round(clampP(p));
+  const sel = jobs[selected];
+  const shift = dragShift !== null ? dragShift : shiftAt(idx);
+
+  /* ---------- arraste no painel: como girar o seletor de data do iPhone ---------- */
+  const drag = useRef<{ id: number; y: number; start: number; last: number; v: number; t: number; moved: boolean } | null>(null);
+  const onPanelDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return;
+    drag.current = { id: e.pointerId, y: e.clientY, start: shift, last: shift, v: 0, t: performance.now(), moved: false };
+  };
+  const onPanelMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    if (!d || d.id !== e.pointerId) return;
+    const dy = e.clientY - d.y;
+    if (!d.moved) {
+      if (Math.abs(dy) < 4) return;
+      d.moved = true;
+      try {
+        e.currentTarget.setPointerCapture(e.pointerId);
+      } catch {
+        /* segue sem captura */
+      }
+    }
+    // o conteúdo acompanha o ponteiro; além das pontas, resiste (efeito elástico)
+    let sh = d.start - dy;
+    const lo = shiftAt(0);
+    const hi = shiftAt(last);
+    if (sh < lo) sh = lo - (lo - sh) * 0.3;
+    if (sh > hi) sh = hi + (sh - hi) * 0.3;
+    const now = performance.now();
+    d.v = d.v * 0.6 + ((sh - d.last) / Math.max(1, now - d.t)) * 0.4; // px por ms
+    d.t = now;
+    d.last = sh;
+    setDragShift(sh);
+  };
+  const onPanelUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    drag.current = null;
+    if (!d || d.id !== e.pointerId) return;
+    if (!d.moved) {
+      // clique na próxima experiência (esmaecida, abaixo): vai para ela
+      const entry = (e.target as HTMLElement).closest<HTMLElement>(".ab-tl-entry.is-next");
+      if (entry) setIdx(Math.min(last, idx + 1));
+      return;
+    }
+    // solta: para na experiência mais próxima, levando em conta o impulso do gesto
+    const fresh = performance.now() - d.t < 80; // parou antes de soltar: sem impulso
+    const here = posAt(d.last);
+    const flick = fresh ? posAt(d.last + d.v * 160) - here : 0;
+    // o impulso avança no máximo uma experiência além de onde o gesto parou
+    setIdx(Math.round(clampP(here + Math.max(-1, Math.min(1, flick)))));
+    setDragShift(null);
+  };
+
+  /* ---------- arraste na régua: a altura do ponteiro escolhe a experiência ---------- */
+  const rulerDrag = useRef<number | null>(null);
+  const rulerPos = (e: React.PointerEvent) => {
+    const r = ruler.current?.getBoundingClientRect();
+    return r ? clampP((e.clientY - r.top) / GAP) : idx;
+  };
+  const onRulerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return;
+    rulerDrag.current = e.pointerId;
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      /* segue sem captura */
+    }
+    setDragShift(shiftAt(rulerPos(e)));
+  };
+  const onRulerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (rulerDrag.current !== e.pointerId) return;
+    setDragShift(shiftAt(rulerPos(e)));
+  };
+  const onRulerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (rulerDrag.current !== e.pointerId) return;
+    rulerDrag.current = null;
+    setIdx(Math.round(rulerPos(e)));
+    setDragShift(null);
+  };
+
+  const onKey = (e: React.KeyboardEvent) => {
+    let next = idx;
+    if (e.key === "ArrowUp") next = Math.max(0, idx - 1);
+    else if (e.key === "ArrowDown") next = Math.min(last, idx + 1);
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = last;
+    else return;
+    e.preventDefault();
+    setIdx(next);
+  };
+
+  // lupa da régua: durante o arraste, os tracinhos perto da posição atual crescem
+  const cursor = dragShift !== null ? clampP(p) * GAP : null;
 
   return (
     <div className="ab-tl" data-js={js ? "true" : undefined}>
@@ -143,9 +216,10 @@ export function AboutTimeline({
             aria-valuemax={jobs.length}
             aria-valuenow={selected + 1}
             aria-valuetext={`${sel.company}, ${sel.period}`}
-            onPointerMove={onMove}
-            onPointerDown={onMove}
-            onPointerLeave={onLeave}
+            onPointerDown={onRulerDown}
+            onPointerMove={onRulerMove}
+            onPointerUp={onRulerUp}
+            onPointerCancel={onRulerUp}
             onKeyDown={onKey}
           >
             {jobs.map((j, i) => {
@@ -165,7 +239,14 @@ export function AboutTimeline({
           <span className="ab-tl-edge">{bottom}</span>
         </div>
 
-        <div ref={picker} className="ab-tl-picker" onPointerMove={onPanelMove} onPointerLeave={onLeave}>
+        <div
+          ref={picker}
+          className={`ab-tl-picker${dragShift !== null ? " is-dragging" : ""}`}
+          onPointerDown={onPanelDown}
+          onPointerMove={onPanelMove}
+          onPointerUp={onPanelUp}
+          onPointerCancel={onPanelUp}
+        >
           <div ref={col} className="ab-tl-col" style={{ transform: `translateY(${-shift}px)` }}>
             {jobs.map((j, i) => {
               const state = i === selected ? "is-sel" : i === selected + 1 ? "is-next" : i < selected ? "is-past" : "is-far";
