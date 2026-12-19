@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import localFont from "next/font/local";
 import "./globals.css";
-import { SITE } from "@/lib/site";
+import { OG_IMAGES, SITE } from "@/lib/site";
 import { LightboxProvider } from "@/components/Lightbox";
 import { PageTransition } from "@/components/PageTransition";
 import { ScrollReveal } from "@/components/ScrollReveal";
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: SITE.name,
-    images: [{ url: SITE.defaultOgImage, width: 1200, height: 630 }],
+    images: OG_IMAGES,
   },
   twitter: { card: "summary_large_image" },
   alternates: { canonical: SITE.url, languages: { en: SITE.url, pt: `${SITE.url}/pt` } },

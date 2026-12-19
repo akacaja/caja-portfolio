@@ -6,7 +6,7 @@ import { AboutMural } from "@/components/AboutMural";
 import { ABOUT_PHOTO, OPEN_TO_WORK, about } from "@/content/about";
 import { loadMural } from "@/content/mural";
 import { dict, type Locale, localizedPath } from "@/lib/i18n";
-import { SITE } from "@/lib/site";
+import { OG_IMAGES, SITE } from "@/lib/site";
 
 /* Página "Sobre mim" (/about e /pt/about). Conteúdo em src/content/about.ts.
    Mesma coluna de 1040px dos cases, com o Header e o rodapé do site. */
@@ -20,7 +20,7 @@ export function aboutMetadata(locale: Locale): Metadata {
       canonical: `${SITE.url}${localizedPath(locale, "/about")}`,
       languages: { en: "/about", pt: "/pt/about" },
     },
-    openGraph: { title: t.metaTitle, description: t.metaDescription },
+    openGraph: { title: t.metaTitle, description: t.metaDescription, images: OG_IMAGES },
   };
 }
 

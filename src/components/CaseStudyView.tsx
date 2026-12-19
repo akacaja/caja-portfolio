@@ -20,7 +20,7 @@ import {
   type CaseMedia,
 } from "@/content";
 import { dict, type Locale, localizedPath } from "@/lib/i18n";
-import { SITE } from "@/lib/site";
+import { OG_IMAGES, SITE } from "@/lib/site";
 
 /* Template das páginas de case (Figma "Index / EN", nó 50:6640).
    O conteúdo de cada case vem de src/content/cases/. */
@@ -38,7 +38,7 @@ export function caseStudyMetadata(slug: string, locale: Locale): Metadata {
       canonical: `${SITE.url}${localizedPath(locale, `/work/${slug}`)}`,
       languages: { en: `/work/${slug}`, pt: `/pt/work/${slug}` },
     },
-    openGraph: { title, description: c.subtitle },
+    openGraph: { title, description: c.subtitle, images: OG_IMAGES },
   };
 }
 

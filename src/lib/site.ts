@@ -15,8 +15,13 @@ export const SITE = {
   readcv: "https://read.cv/cajazeira",
   medium: "https://medium.com/@carolinacajazeira",
   github: "https://github.com/akacaja",
-  defaultOgImage: "/og.png",
+  // imagem de compartilhamento (LinkedIn etc.). Ao trocar a imagem, mude também o
+  // nome do arquivo: as redes guardam a antiga em cache pelo endereço
+  defaultOgImage: "/og-v2.png",
 };
+
+/** Imagem de compartilhamento padrão, para o openGraph de qualquer página */
+export const OG_IMAGES = [{ url: SITE.defaultOgImage, width: 1200, height: 630, alt: `${SITE.fullName} — ${SITE.role}` }];
 
 export const EXPERIENCE = [
   { role: "Product Designer", co: "Wave by Bemobi", period: "2026 — atual / present", tag: "BRAZIL · TELECOM", current: true },
