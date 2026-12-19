@@ -80,6 +80,7 @@ export function LearnMore({
         className="pill-btn lm-trigger"
         aria-expanded={open}
         aria-controls="lm-options"
+        data-umami-event="Learn more"
         onClick={() => toggle(true)}
       >
         {label}
@@ -89,16 +90,17 @@ export function LearnMore({
           type="button"
           className="pill-btn lm-part lm-close"
           aria-label={closeLabel}
+          data-umami-event="Learn more: close"
           onClick={() => toggle(false)}
         >
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
             <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
           </svg>
         </button>
-        <Link ref={first} href={aboutHref} className="pill-btn pill-btn--dark lm-part">
+        <Link ref={first} href={aboutHref} className="pill-btn pill-btn--dark lm-part" data-umami-event="About me">
           {aboutLabel}
         </Link>
-        <a href={cvHref} target="_blank" rel="noopener" className="pill-btn lm-part">
+        <a href={cvHref} target="_blank" rel="noopener" className="pill-btn lm-part" data-umami-event="View CV">
           {cvLabel}
         </a>
       </div>

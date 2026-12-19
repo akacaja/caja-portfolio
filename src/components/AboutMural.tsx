@@ -241,7 +241,11 @@ export function AboutMural({
   const openTile = (tile: HTMLElement) => {
     const media = tile.firstElementChild as HTMLElement | null;
     if (!media) return;
-    setOpen({ idx: Number(tile.dataset.idx), from: media.getBoundingClientRect() });
+    const i = Number(tile.dataset.idx);
+    setOpen({ idx: i, from: media.getBoundingClientRect() });
+    // analytics: qual foto do mural foi aberta (Umami, se estiver carregado)
+    const umami = (window as unknown as { umami?: { track: (e: string, d?: object) => void } }).umami;
+    umami?.track("Mural photo", { photo: photos[i]?.src.split("/").pop() ?? "placeholder" });
   };
 
   // abre a partir do lugar da foto no mural (FLIP), com uma transição suave

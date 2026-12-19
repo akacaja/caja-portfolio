@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import localFont from "next/font/local";
 import "./globals.css";
 import { SITE } from "@/lib/site";
@@ -73,6 +74,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
         <ScrollReveal />
+        {/* Analytics (Umami): sem cookies; só no site publicado, nunca no localhost */}
+        {process.env.NODE_ENV === "production" && (
+          <Script
+            src="https://cloud.umami.is/script.js"
+            data-website-id="1022e4d8-ff22-4d42-8850-d311a03629ad"
+            data-domains="caja.work"
+            strategy="afterInteractive"
+          />
+        )}
         <LightboxProvider><PageTransition>{children}</PageTransition></LightboxProvider>
       </body>
     </html>

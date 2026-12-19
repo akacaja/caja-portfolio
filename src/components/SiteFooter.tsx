@@ -27,6 +27,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             href={s.href}
             className="hm-icon-btn"
             aria-label={s.label}
+            data-umami-event={`Footer: ${s.label}`}
             {...(s.href.startsWith("mailto:") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
